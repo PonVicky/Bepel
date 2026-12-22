@@ -12,9 +12,10 @@ export default function Navbar() {
     const [scrollPercent, setScrollPercent] = useState(0);
     const { scrollYProgress } = useScroll();
     const navLinks = [
-        { label: "Products", href: "/products" },
-        { label: "About",    href: "/about"    },
-        { label: "Contact",  href: "/contact"  },
+        { label: "Services", href: "/services"         },
+        { label: "Work",     href: "/work/stroky"       },
+        { label: "About",    href: "/about"             },
+        { label: "Contact",  href: "/contact"           },
     ];
 
     useMotionValueEvent(scrollYProgress, "change", (latest) => {

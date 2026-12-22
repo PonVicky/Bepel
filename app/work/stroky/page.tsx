@@ -12,8 +12,8 @@ const slideUpVariant = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] as const }
-  }
+    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] as const },
+  },
 };
 
 // Animation variant for slide-in from left
@@ -22,8 +22,8 @@ const slideLeftVariant = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] as const }
-  }
+    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] as const },
+  },
 };
 
 // Animation variant for slide-in from right
@@ -32,11 +32,11 @@ const slideRightVariant = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] as const }
-  }
+    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] as const },
+  },
 };
 
-export default function StrokyProductPage() {
+export default function StrokyCaseStudyPage() {
   return (
     <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
       {/* Top Navigation */}
@@ -58,13 +58,13 @@ export default function StrokyProductPage() {
               className="lg:col-span-5 flex flex-col items-start"
             >
               <div className="border border-deep-graphite/20 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest font-bold uppercase text-deep-graphite/60 inline-block mb-6">
-                TYPING PLATFORM
+                CASE STUDY · TYPING PLATFORM
               </div>
               <h1 className="text-[56px] sm:text-[72px] md:text-[88px] font-aftenscreen font-black leading-none text-deep-graphite uppercase tracking-tight">
                 STROKY
               </h1>
               <p className="text-[16px] md:text-[18px] text-deep-graphite/70 font-medium leading-relaxed mt-6 max-w-md">
-                Improve speed, accuracy, and focus through an immersive typing experience. Designed for those who seek technical mastery and aesthetic purity.
+                Improve speed, accuracy, and focus through an immersive typing experience. Engineered for crisp responsiveness and aesthetic purity.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mt-8 md:mt-12 w-full sm:w-auto">
@@ -74,18 +74,18 @@ export default function StrokyProductPage() {
                   rel="noopener noreferrer"
                   className="bg-black text-white px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-black/85 transition-all text-center border border-black shadow-sm flex-1 sm:flex-none"
                 >
-                  VISIT PRODUCT
+                  VISIT LIVE SITE
                 </Link>
                 <Link
-                  href="#"
+                  href="/contact"
                   className="border border-deep-graphite/20 bg-white text-deep-graphite px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-canvas-white transition-all text-center flex-1 sm:flex-none shadow-sm"
                 >
-                  VIEW SOURCE
+                  BUILD SIMILAR
                 </Link>
               </div>
             </motion.div>
 
-            {/* Right: Product Hero Image */}
+            {/* Right: Case Study Hero Image */}
             <motion.div
               initial="hidden"
               whileInView="visible"

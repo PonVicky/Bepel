@@ -24,24 +24,29 @@ type FieldErrors = Partial<
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const SUBJECTS = ["General", "Product Feedback", "Collaboration", "Press & Media"];
+const SUBJECTS = [
+  "Web & App Development",
+  "E-commerce",
+  "SEO & Growth",
+  "General Inquiry",
+];
 
 const OPEN_TO = [
   {
-    label: "Product feedback",
-    desc: "Tell us what's working and what isn't.",
+    label: "Web & App Development",
+    desc: "Custom Next.js and React applications tailored to your goals.",
   },
   {
-    label: "Collaboration",
-    desc: "Build something useful together.",
+    label: "E-commerce",
+    desc: "High-converting storefronts and seamless checkout experiences.",
+  },
+  {
+    label: "SEO & Growth",
+    desc: "Technical SEO, Core Web Vitals, and search visibility.",
   },
   {
     label: "Partnerships",
-    desc: "Align on shared goals.",
-  },
-  {
-    label: "Press & media",
-    desc: "Write about what we're building.",
+    desc: "Long-term engineering and digital growth support.",
   },
 ];
 
@@ -252,25 +257,38 @@ export default function ContactPage() {
                   Let&rsquo;s Build<br />Something Useful.
                 </h2>
                 <p className="text-[15px] md:text-[16px] text-deep-graphite/65 leading-relaxed">
-                  Whether it&rsquo;s product feedback, collaboration,
-                  partnerships, or simply saying hello — I&rsquo;d love to hear
-                  from you.
+                  Whether you need a custom web app, an e-commerce store, or
+                  stronger SEO rankings — I&rsquo;d love to hear about your project.
                 </p>
               </div>
 
               <div className="w-full h-px bg-deep-graphite/10" />
 
-              {/* Direct email */}
-              <div className="flex flex-col gap-2.5">
-                <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
-                  Direct email
-                </p>
-                <Link
-                  href="mailto:hello@bepel.in"
-                  className="text-[16px] md:text-[17px] font-medium text-deep-graphite border-b border-deep-graphite/20 pb-0.5 w-fit hover:border-deep-graphite transition-colors duration-200"
-                >
-                  hello@bepel.in
-                </Link>
+              {/* Direct contact */}
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
+                    Direct email
+                  </p>
+                  <Link
+                    href="mailto:bepelofficial@gmail.com"
+                    className="text-[16px] md:text-[17px] font-medium text-deep-graphite border-b border-deep-graphite/20 pb-0.5 w-fit hover:border-deep-graphite transition-colors duration-200"
+                  >
+                    bepelofficial@gmail.com
+                  </Link>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
+                    Contact number
+                  </p>
+                  <Link
+                    href="tel:+919159644947"
+                    className="text-[16px] md:text-[17px] font-medium text-deep-graphite border-b border-deep-graphite/20 pb-0.5 w-fit hover:border-deep-graphite transition-colors duration-200"
+                  >
+                    91596 44947
+                  </Link>
+                </div>
               </div>
 
               <div className="w-full h-px bg-deep-graphite/10" />

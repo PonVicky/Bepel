@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 
 const PRINCIPLES = [
-  "Build useful things.",
-  "Launch them.",
-  "Improve them.",
-  "Repeat.",
+  "Understand the goal.",
+  "Build it right.",
+  "Optimize for growth.",
+  "Deliver results.",
 ];
 
 export default function AboutBepel() {
@@ -46,7 +46,7 @@ export default function AboutBepel() {
           className="md:col-span-2"
         >
           <h2 className="text-[40px] sm:text-[48px] md:text-[52px] lg:text-[60px] font-aftenscreen font-semibold leading-[0.95] tracking-tight text-deep-graphite">
-            Independent<br />Product<br />Studio.
+            Independent<br />Service<br />Studio.
           </h2>
         </motion.div>
 
@@ -59,15 +59,15 @@ export default function AboutBepel() {
           className="md:col-span-3 flex flex-col gap-6 md:gap-8 md:pt-2"
         >
           <p className="text-[17px] md:text-[18px] text-deep-graphite font-medium leading-relaxed">
-            Bepel is an independent product studio focused on building useful software.
+            Bepel is an independent digital service studio focused on building high-performing web experiences.
           </p>
           <p className="text-[15px] md:text-[16px] text-deep-graphite/65 leading-relaxed">
-            We create SaaS products, AI tools, web applications, developer utilities,
-            and experiments that solve real-world problems.
+            We partner with businesses and founders to deliver custom web &amp; app development
+            (Next.js &amp; React), conversion-focused e-commerce stores, and technical SEO.
           </p>
           <p className="text-[15px] md:text-[16px] text-deep-graphite/65 leading-relaxed">
-            Each product starts small, improves through feedback, and becomes part
-            of the growing Bepel ecosystem.
+            Every engagement starts with clear goals, ships fast with clean engineering,
+            and scales with measurable search and conversion growth.
           </p>
 
           {/* Divider */}

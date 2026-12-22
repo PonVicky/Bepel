@@ -2,7 +2,7 @@ import Navbar from "@/components/NavBar";
 import Hero from "@/components/landing/Hero";
 import WhatWeDo from "@/components/landing/WhatWeDo";
 import AboutBepel from "@/components/landing/AboutBepel";
-import Products from "@/components/landing/Products";
+import Services from "@/components/landing/Services";
 import Footer from "@/components/landing/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
 
@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <WhatWeDo />
       <AboutBepel />
-      <Products />
+      <Services />
       <Footer />
     </main>
   );

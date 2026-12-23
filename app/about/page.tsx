@@ -120,7 +120,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6, ease, delay: 0.16 }}
             className="mt-8 md:mt-10 text-[16px] md:text-[18px] text-deep-graphite/60 leading-relaxed max-w-2xl"
           >
-            Bepel is an independent digital service studio focused on custom web &amp; app
+            Bepel is a collaborative digital team focused on custom web &amp; app
             development (Next.js / React), e-commerce storefronts, and technical SEO.
           </motion.p>
 

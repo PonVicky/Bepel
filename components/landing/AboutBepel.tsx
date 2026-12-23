@@ -46,7 +46,7 @@ export default function AboutBepel() {
           className="md:col-span-2"
         >
           <h2 className="text-[40px] sm:text-[48px] md:text-[52px] lg:text-[60px] font-aftenscreen font-semibold leading-[0.95] tracking-tight text-deep-graphite">
-            Independent<br />Service<br />Studio.
+            Dedicated<br />Digital<br />Team.
           </h2>
         </motion.div>
 
@@ -59,7 +59,7 @@ export default function AboutBepel() {
           className="md:col-span-3 flex flex-col gap-6 md:gap-8 md:pt-2"
         >
           <p className="text-[17px] md:text-[18px] text-deep-graphite font-medium leading-relaxed">
-            Bepel is an independent digital service studio focused on building high-performing web experiences.
+            Bepel is a collaborative digital team focused on building high-performing web experiences.
           </p>
           <p className="text-[15px] md:text-[16px] text-deep-graphite/65 leading-relaxed">
             We partner with businesses and founders to deliver custom web &amp; app development

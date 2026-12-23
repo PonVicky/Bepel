@@ -13,7 +13,7 @@ export default function Navbar() {
     const { scrollYProgress } = useScroll();
     const navLinks = [
         { label: "Services", href: "/services"         },
-        { label: "Work",     href: "/work/stroky"       },
+        { label: "Case Studies", href: "/work/stroky"       },
         { label: "About",    href: "/about"             },
         { label: "Contact",  href: "/contact"           },
     ];

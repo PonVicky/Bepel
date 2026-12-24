@@ -2,20 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
-
-const ease = [0.21, 0.47, 0.32, 0.98] as const;
-
-const slideUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease },
-  },
-};
+import SplitText from "@/components/motion/SplitText";
+import RetroWindow from "@/components/chaos/RetroWindow";
+import ChaosMarquee from "@/components/chaos/ChaosMarquee";
+import ChaosShaderCanvas from "@/components/chaos/ChaosShaderCanvas";
+import { CHAOS_EASE } from "@/lib/motion";
 
 const FEATURED_SERVICE = {
   number: "01",
@@ -34,6 +28,8 @@ const SECONDARY_SERVICES = [
     description:
       "Conversion-focused online storefronts with seamless product discovery, cart flows, and checkout integration.",
     image: "/images/service_images/E-Commerece.png",
+    bg: "bg-[#FF00FF]",
+    bar: "bg-[#FFFF00]",
   },
   {
     number: "03",
@@ -42,6 +38,8 @@ const SECONDARY_SERVICES = [
     description:
       "Technical SEO, structured data, metadata architecture, and Core Web Vitals optimization built to rank.",
     image: "/images/service_images/SEOimg.png",
+    bg: "bg-[#00FF00]",
+    bar: "bg-[#00FFFF]",
   },
 ];
 
@@ -58,178 +56,171 @@ const FEATURED_WEBSITES = [
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col">
+    <div className="min-h-screen bg-[#FFFDF5] text-black flex flex-col selection:bg-[#FF00FF] selection:text-[#FFFF00]">
       <Navbar />
 
-      <main className="flex-1 pt-28 md:pt-40 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto">
-        {/* Header */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={slideUp}
-          className="mb-14 md:mb-20 flex flex-col items-start"
-        >
-          <div className="text-[12px] font-mono font-medium tracking-[0.25em] uppercase text-deep-graphite/60 mb-3">
-            WHAT WE OFFER
-          </div>
-          <h1 className="text-[56px] sm:text-[80px] md:text-[90px] lg:text-[110px] font-aftenscreen font-black leading-[0.85] tracking-tighter text-deep-graphite uppercase">
-            SERVICES
-          </h1>
-          <p className="text-[16px] md:text-[18px] text-deep-graphite/70 font-medium leading-relaxed max-w-[540px] mt-6">
-            Focused engineering and growth services designed to launch fast,
-            convert visitors, and rank sustainably.
-          </p>
-        </motion.div>
-
-        {/* Core Services Cards */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={slideUp}
-          className="flex flex-col gap-6 mb-24 md:mb-32"
-        >
-          {/* Featured Card 01 */}
-          <div className="rounded-2xl border border-deep-graphite/10 bg-white p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs">
-            <div className="lg:col-span-6 flex flex-col items-start">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="px-2.5 py-0.5 rounded-full bg-deep-graphite/5 text-[11px] font-mono font-bold text-deep-graphite/60">
-                  {FEATURED_SERVICE.number}
-                </span>
-                <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/45">
-                  {FEATURED_SERVICE.category}
-                </span>
-              </div>
-              <h2 className="text-[24px] md:text-[32px] font-semibold text-deep-graphite tracking-tight font-aftenscreen">
-                {FEATURED_SERVICE.name}
-              </h2>
-              <p className="text-[14px] md:text-[16px] text-deep-graphite/65 mt-3 max-w-xl leading-relaxed">
-                {FEATURED_SERVICE.description}
-              </p>
-              <div className="w-full h-px bg-deep-graphite/10 my-6" />
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
-              >
-                Inquire <span>→</span>
-              </Link>
+      <main className="flex-1 pt-24 md:pt-28">
+        {/* Hero Header */}
+        <section className="relative border-b-[4px] border-black overflow-x-clip">
+          <ChaosShaderCanvas variant="hero" className="absolute inset-0 z-0 opacity-75" />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pt-10 pb-16 md:py-20">
+            <span className="inline-block px-3.5 py-1.5 bg-[#FFFF00] border-[3px] border-black shadow-[4px_4px_0_#000] font-mono text-xs font-black uppercase tracking-[0.2em] mb-6 -rotate-2">
+              WHAT WE OFFER
+            </span>
+            <div className="bg-[#00FF00] border-[4px] border-black shadow-[10px_10px_0_#000] p-5 sm:p-8 w-fit">
+              <SplitText
+                text="SERVICES"
+                mode="chars"
+                as="h1"
+                immediate
+                chaosRotate
+                className="text-[48px] sm:text-[78px] md:text-[108px] font-display font-black leading-[0.85] tracking-tighter text-black uppercase"
+              />
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#f4f6fb]">
-                <Image
-                  src={FEATURED_SERVICE.image}
-                  alt={FEATURED_SERVICE.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            <p className="mt-6 text-[16px] md:text-[19px] font-bold leading-relaxed max-w-[560px] bg-white border-[3px] border-black shadow-[5px_5px_0_#000] p-4">
+              Focused engineering and growth services designed to launch fast,
+              convert visitors, and rank sustainably.
+            </p>
           </div>
+          <ChaosMarquee />
+        </section>
 
-          {/* Secondary Cards 02 & 03 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SECONDARY_SERVICES.map((service) => (
-              <div
-                key={service.name}
-                className="rounded-2xl border border-deep-graphite/10 bg-white p-6 md:p-8 flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#f4f6fb] mb-6">
-                    <Image
-                      src={service.image}
-                      alt={service.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full bg-deep-graphite/5 text-[11px] font-mono font-bold text-deep-graphite/60">
-                      {service.number}
-                    </span>
-                    <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/45">
-                      {service.category}
-                    </span>
-                  </div>
-                  <h2 className="text-[22px] md:text-[26px] font-semibold text-deep-graphite tracking-tight font-aftenscreen">
-                    {service.name}
-                  </h2>
-                  <p className="text-[14px] md:text-[15px] text-deep-graphite/65 mt-2.5 leading-relaxed">
-                    {service.description}
-                  </p>
+        {/* Core Services */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-16 md:py-24 flex flex-col gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: CHAOS_EASE }}
+          >
+            <RetroWindow
+              title={`SERVICE_${FEATURED_SERVICE.number} // ${FEATURED_SERVICE.category}`}
+              barColor="bg-[#FFFF00]"
+              badge="PRIMARY"
+              badgeColor="bg-[#FF00FF]"
+              bodyBg="bg-white"
+              bodyClassName="p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            >
+              <div className="lg:col-span-6 flex flex-col items-start gap-4">
+                <span className="px-3 py-1 bg-black text-[#00FF00] font-mono text-xs font-black uppercase">
+                  {FEATURED_SERVICE.number} · {FEATURED_SERVICE.category}
+                </span>
+                <h2 className="text-[28px] md:text-[38px] font-display font-black uppercase leading-tight">
+                  {FEATURED_SERVICE.name}
+                </h2>
+                <p className="text-[15px] md:text-[17px] font-medium text-black/85 leading-relaxed">
+                  {FEATURED_SERVICE.description}
+                </p>
+                <Link
+                  href="/contact"
+                  className="chaos-btn bg-[#00FF00] text-black px-6 py-3 text-xs mt-2 hover:bg-[#FFFF00]"
+                >
+                  Inquire →
+                </Link>
+              </div>
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[16/10] w-full border-[3px] border-black shadow-[6px_6px_0_#000] overflow-hidden bg-white">
+                  <Image
+                    src={FEATURED_SERVICE.image}
+                    alt={FEATURED_SERVICE.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover"
+                  />
                 </div>
+              </div>
+            </RetroWindow>
+          </motion.div>
 
-                <div>
-                  <div className="w-full h-px bg-deep-graphite/10 my-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {SECONDARY_SERVICES.map((service, i) => (
+              <motion.div
+                key={service.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: CHAOS_EASE, delay: i * 0.1 }}
+                className={i === 0 ? "-rotate-1" : "rotate-1"}
+              >
+                <RetroWindow
+                  title={`SERVICE_${service.number} // ${service.category}`}
+                  barColor={service.bar}
+                  bodyBg={service.bg}
+                  className="h-full"
+                  bodyClassName="p-6 md:p-8 flex flex-col justify-between gap-5 h-[calc(100%-41px)]"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] w-full border-[3px] border-black shadow-[5px_5px_0_#000] overflow-hidden bg-white mb-5">
+                      <Image
+                        src={service.image}
+                        alt={service.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <h2 className="text-[24px] md:text-[30px] font-display font-black uppercase text-black">
+                      {service.name}
+                    </h2>
+                    <p className="text-[14px] md:text-[16px] font-bold text-black bg-white/90 border-2 border-black p-3 mt-3">
+                      {service.description}
+                    </p>
+                  </div>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
+                    className="chaos-btn bg-black text-[#FFFF00] px-6 py-3 text-xs w-fit hover:bg-white hover:text-black"
                   >
-                    Inquire <span>→</span>
+                    Inquire →
                   </Link>
-                </div>
-              </div>
+                </RetroWindow>
+              </motion.div>
             ))}
           </div>
-        </motion.div>
 
-        {/* Websites Created Under Bepel */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={slideUp}
-          className="flex flex-col"
-        >
-          <div className="mb-10 md:mb-14">
-            <div className="text-[12px] font-mono font-medium tracking-[0.25em] uppercase text-deep-graphite/60 mb-3">
+          {/* Websites Created Under Bepel */}
+          <div className="mt-16">
+            <span className="px-3 py-1 bg-[#FF00FF] border-2 border-black font-mono text-xs font-black uppercase">
               CREATED UNDER BEPEL
-            </div>
-            <h2 className="text-[36px] sm:text-[48px] md:text-[56px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite uppercase">
-              WEBSITES WE BUILT
-            </h2>
-          </div>
+            </span>
+            <SplitText
+              text="WEBSITES WE BUILT"
+              mode="words"
+              as="h2"
+              className="mt-3 mb-8 text-[36px] sm:text-[52px] font-display font-black uppercase tracking-tighter text-black"
+            />
 
-          <div className="flex flex-col gap-0">
-            {FEATURED_WEBSITES.map((site, i) => (
-              <div
-                key={site.name}
-                className={`flex flex-col md:flex-row md:items-center justify-between gap-4 py-8 border-t border-deep-graphite/10 ${
-                  i === FEATURED_WEBSITES.length - 1 ? "border-b" : ""
-                }`}
-              >
-                <div className="flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                  <span className="text-[12px] font-mono font-bold tracking-widest text-deep-graphite/40 shrink-0">
-                    {site.number}
-                  </span>
+            <div className="flex flex-col gap-5">
+              {FEATURED_WEBSITES.map((site) => (
+                <RetroWindow
+                  key={site.name}
+                  title={`${site.number} // ${site.category}`}
+                  barColor="bg-[#00FFFF]"
+                  badge="LIVE"
+                  badgeColor="bg-[#00FF00]"
+                  bodyBg="bg-white"
+                  bodyClassName="p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                >
                   <div>
-                    <h3 className="text-[22px] md:text-[28px] font-semibold text-deep-graphite tracking-tight font-aftenscreen">
+                    <h3 className="text-2xl md:text-3xl font-display font-black uppercase text-black">
                       {site.name}
                     </h3>
-                    <p className="text-[14px] md:text-[16px] text-deep-graphite/60 mt-2 max-w-2xl leading-relaxed">
+                    <p className="text-sm md:text-base font-medium text-black/80 mt-2 max-w-2xl">
                       {site.description}
                     </p>
                   </div>
-                </div>
-                <div className="flex items-center gap-6 shrink-0">
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/40">
-                    {site.category}
-                  </span>
                   <a
                     href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 pb-0.5 border-b border-deep-graphite/30 text-[12px] font-mono tracking-wider uppercase font-bold text-deep-graphite hover:border-deep-graphite transition-colors"
+                    className="chaos-btn bg-[#FFFF00] text-black px-6 py-3 text-xs shrink-0 hover:bg-[#00FF00]"
                   >
-                    Visit Site <span>↗</span>
+                    Visit Site ↗
                   </a>
-                </div>
-              </div>
-            ))}
+                </RetroWindow>
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </section>
       </main>
 
       <Footer />

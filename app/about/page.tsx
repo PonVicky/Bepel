@@ -1,47 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
-
-// ─── Animation constants ──────────────────────────────────────────────────────
-
-const ease = [0.21, 0.47, 0.32, 0.98] as const;
-
-const slideUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
-};
-
-const slideLeft = {
-  hidden: { opacity: 0, x: -30 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease } },
-};
-
-const slideRight = {
-  hidden: { opacity: 0, x: 30 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease } },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.09 } },
-};
-
-const childFade = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
-};
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
+import SplitText from "@/components/motion/SplitText";
+import RetroWindow from "@/components/chaos/RetroWindow";
+import ChaosMarquee from "@/components/chaos/ChaosMarquee";
+import ChaosShaderCanvas from "@/components/chaos/ChaosShaderCanvas";
+import { CHAOS_EASE } from "@/lib/motion";
 
 const PROCESS = [
-  { n: "01", label: "Discover", desc: "Understand your business goals, users, and growth bottlenecks." },
-  { n: "02", label: "Architect", desc: "Plan clean UX, scalable Next.js architecture, and SEO structure." },
-  { n: "03", label: "Build", desc: "Develop fast, responsive web apps and e-commerce storefronts." },
-  { n: "04", label: "Launch", desc: "Deploy with Core Web Vitals tuning, analytics, and indexing." },
-  { n: "05", label: "Grow", desc: "Continuously optimize conversion, speed, and organic search." },
+  { n: "01", label: "Discover", desc: "Understand your business goals, users, and growth bottlenecks.", bg: "bg-[#00FF00]" },
+  { n: "02", label: "Architect", desc: "Plan clean UX, scalable Next.js architecture, and SEO structure.", bg: "bg-[#FF00FF]" },
+  { n: "03", label: "Build", desc: "Develop fast, responsive web apps and e-commerce storefronts.", bg: "bg-[#FFFF00]" },
+  { n: "04", label: "Launch", desc: "Deploy with Core Web Vitals tuning, analytics, and indexing.", bg: "bg-[#00FFFF]" },
+  { n: "05", label: "Grow", desc: "Continuously optimize conversion, speed, and organic search.", bg: "bg-[#FF5733]" },
 ];
 
 const CATEGORIES = [
@@ -63,371 +37,273 @@ const PRINCIPLES = [
   "Deliver results.",
 ];
 
-// ─── Divider ──────────────────────────────────────────────────────────────────
-
-function Divider() {
-  return (
-    <div className="w-full max-w-[1440px] mx-auto px-6">
-      <div className="border-t border-deep-graphite/10 w-full" />
-    </div>
-  );
-}
-
-// ─── Page ─────────────────────────────────────────────────────────────────────
-
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
+    <div className="min-h-screen bg-[#FFFDF5] text-black flex flex-col selection:bg-[#FF00FF] selection:text-[#FFFF00]">
       <Navbar />
 
-      <main className="flex-grow pt-24 md:pt-30">
-
-        {/* ══════════════════════════════════════════════════════════════════
-            1 — HERO
-        ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 pt-12 pb-20 md:pt-16 md:pb-28">
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease }}
-            className="mb-8"
-          >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-deep-graphite/20 bg-white">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="6" cy="6" r="2" fill="currentColor" />
-              </svg>
-              <span className="text-[12px] font-semibold tracking-widest uppercase text-deep-graphite">
-                ABOUT BEPEL
+      <main className="flex-grow pt-24 md:pt-28">
+        {/* 1 — HERO */}
+        <section className="relative border-b-[4px] border-black overflow-x-clip">
+          <ChaosShaderCanvas variant="hero" className="absolute inset-0 z-0 opacity-75" />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pt-10 pb-16 md:py-20">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: CHAOS_EASE }}
+              className="mb-6"
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#00FF00] border-[3px] border-black shadow-[4px_4px_0_#000] font-mono text-xs font-black uppercase tracking-widest -rotate-2">
+                ★ ABOUT BEPEL
               </span>
+            </motion.div>
+
+            <div className="bg-white border-[4px] border-black shadow-[10px_10px_0_#FF00FF] p-5 sm:p-8 md:p-10 max-w-5xl">
+              <SplitText
+                text="BUILDING DIGITAL EXPERIENCES, BUILT FOR YOUR BUSINESS."
+                mode="words"
+                as="h1"
+                immediate
+                chaosRotate
+                className="text-[36px] sm:text-[54px] md:text-[72px] lg:text-[84px] font-display font-black leading-[0.9] tracking-tighter text-black uppercase"
+              />
+              <p className="mt-6 text-[16px] md:text-[19px] font-bold text-black/85 leading-relaxed max-w-2xl">
+                Bepel is a collaborative digital team focused on custom web &amp; app
+                development (Next.js / React), e-commerce storefronts, and technical SEO.
+              </p>
             </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease, delay: 0.06 }}
-            className="text-[38px] sm:text-[52px] md:text-[68px] lg:text-[84px] xl:text-[96px] font-aftenscreen font-black leading-[0.92] tracking-tighter text-deep-graphite max-w-5xl"
-          >
-            Building Digital Experiences,<br />
-            Built for Your Business.
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.16 }}
-            className="mt-8 md:mt-10 text-[16px] md:text-[18px] text-deep-graphite/60 leading-relaxed max-w-2xl"
-          >
-            Bepel is a collaborative digital team focused on custom web &amp; app
-            development (Next.js / React), e-commerce storefronts, and technical SEO.
-          </motion.p>
-
+          </div>
+          <ChaosMarquee />
         </section>
 
-        <Divider />
-
-        {/* ══════════════════════════════════════════════════════════════════
-            2 — WHY BEPEL EXISTS
-        ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 py-20 md:py-28">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 items-start">
-
-            {/* Left */}
+        {/* 2 — WHY BEPEL EXISTS */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-16 md:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={slideLeft}
-              className="md:col-span-4"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: CHAOS_EASE }}
+              className="md:col-span-5 bg-[#FFFF00] border-[4px] border-black shadow-[8px_8px_0_#000] p-6 md:p-8 -rotate-1"
             >
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
+              <p className="font-mono text-xs font-black uppercase bg-black text-[#00FF00] px-2.5 py-1 w-fit mb-4">
                 WHY IT EXISTS
               </p>
-              <h2 className="text-[28px] md:text-[34px] font-aftenscreen font-bold leading-[1.05] tracking-tight text-deep-graphite">
+              <h2 className="text-[28px] md:text-[36px] font-display font-black leading-[1.0] tracking-tight text-black uppercase">
                 Great digital work doesn&rsquo;t need bloated agency layers.
               </h2>
             </motion.div>
 
-            {/* Right */}
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={slideRight}
-              className="md:col-span-8 flex flex-col gap-6"
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: CHAOS_EASE }}
+              className="md:col-span-7"
             >
-              <p className="text-[17px] md:text-[18px] text-deep-graphite font-medium leading-relaxed">
-                The best client outcomes come from direct collaboration, clean engineering,
-                and a clear focus on measurable growth.
-              </p>
-              <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
-                Whether you need a custom Next.js web application, a fast e-commerce
-                storefront, or stronger organic rankings through technical SEO, you work
-                directly with the builder executing your project.
-              </p>
-              <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
-                That belief is what drives Bepel. Build fast, maintainable web experiences.
-                Keep them simple. Optimize them for real business results.
-              </p>
+              <RetroWindow
+                title="MANIFESTO.TXT"
+                barColor="bg-[#FF00FF]"
+                bodyBg="bg-white"
+                bodyClassName="p-6 md:p-8 flex flex-col gap-4"
+              >
+                <p className="text-[18px] md:text-[20px] font-black leading-snug text-black">
+                  The best client outcomes come from direct collaboration, clean engineering,
+                  and a clear focus on measurable growth.
+                </p>
+                <p className="text-[15px] md:text-[16px] font-medium text-black/80 leading-relaxed">
+                  Whether you need a custom Next.js web application, a fast e-commerce
+                  storefront, or stronger organic rankings through technical SEO, you work
+                  directly with the builder executing your project.
+                </p>
+                <p className="text-[15px] md:text-[16px] font-medium text-black/80 leading-relaxed">
+                  That belief is what drives Bepel. Build fast, maintainable web experiences.
+                  Keep them simple. Optimize them for real business results.
+                </p>
+              </RetroWindow>
             </motion.div>
-
           </div>
         </section>
 
-        <Divider />
+        {/* 3 — HOW WE BUILD */}
+        <section className="border-y-[4px] border-black bg-[#00FF00] bg-chaos-dots py-16 md:py-24 px-4 sm:px-6 md:px-10">
+          <div className="max-w-[1440px] mx-auto">
+            <div className="mb-10">
+              <span className="px-3 py-1 bg-black text-[#FFFF00] font-mono text-xs font-black uppercase">
+                HOW WE WORK
+              </span>
+              <SplitText
+                text="5-STEP BUILD PIPELINE"
+                mode="words"
+                as="h2"
+                className="mt-4 text-[34px] sm:text-[48px] md:text-[60px] font-display font-black uppercase tracking-tighter text-black"
+              />
+            </div>
 
-        {/* ══════════════════════════════════════════════════════════════════
-            3 — HOW WE BUILD
-        ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 py-20 md:py-28">
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={slideUp}
-            className="mb-14 md:mb-16"
-          >
-            <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-4">
-              HOW WE WORK
-            </p>
-            <p className="text-[16px] md:text-[18px] text-deep-graphite/60 leading-relaxed max-w-xl">
-              Every project moves from clear discovery to fast launch and ongoing optimization.
-            </p>
-          </motion.div>
-
-          {/* Process grid */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-5 gap-0"
-          >
-            {PROCESS.map((step, i) => (
-              <motion.div
-                key={step.n}
-                variants={childFade}
-                className={[
-                  "flex flex-col gap-5 py-8 sm:py-10",
-                  "border-t-2 border-deep-graphite/15",
-                  // Desktop: vertical separator between columns (not before first)
-                  i > 0 ? "sm:border-l sm:border-l-deep-graphite/10 sm:pl-7" : "sm:pr-7",
-                ].join(" ")}
-              >
-                <span className="text-[11px] font-mono tabular-nums text-deep-graphite/25">
-                  {step.n}
-                </span>
-                <h3 className="text-[22px] md:text-[26px] font-aftenscreen font-bold tracking-tight text-deep-graphite leading-none">
-                  {step.label}
-                </h3>
-                <p className="text-[13px] md:text-[14px] text-deep-graphite/50 leading-relaxed">
-                  {step.desc}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              {PROCESS.map((step, i) => (
+                <motion.div
+                  key={step.n}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: CHAOS_EASE, delay: i * 0.08 }}
+                  className={`${step.bg} border-[3px] border-black shadow-[6px_6px_0_#000] p-5 flex flex-col gap-3`}
+                  style={{ transform: i % 2 === 0 ? "rotate(-1.5deg)" : "rotate(1.5deg)" }}
+                >
+                  <span className="px-2 py-0.5 bg-black text-white font-mono text-xs font-black w-fit">
+                    {step.n}
+                  </span>
+                  <h3 className="text-2xl font-display font-black uppercase text-black">
+                    {step.label}
+                  </h3>
+                  <p className="text-sm font-bold text-black/85 leading-snug bg-white/85 border-2 border-black p-2.5">
+                    {step.desc}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <Divider />
-
-        {/* ══════════════════════════════════════════════════════════════════
-            4 — WHAT WE BUILD
-        ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 py-20 md:py-28">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 items-start">
-
-            {/* Left — sticky on desktop */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={slideLeft}
-              className="md:col-span-4 md:sticky md:top-32"
-            >
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
+        {/* 4 — WHAT WE BUILD (Sticky Sidebar) */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-16 md:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
+            <div className="md:col-span-4 md:sticky md:top-28 bg-[#00FFFF] border-[4px] border-black shadow-[8px_8px_0_#000] p-6">
+              <p className="font-mono text-xs font-black uppercase bg-black text-white px-2.5 py-1 w-fit mb-4">
                 WHAT WE OFFER
               </p>
-              <h2 className="text-[28px] md:text-[34px] font-aftenscreen font-bold leading-[1.05] tracking-tight text-deep-graphite mb-5">
-                Three core pillars.<br />One high bar.
+              <h2 className="text-[28px] md:text-[36px] font-display font-black leading-[1.0] uppercase text-black mb-4">
+                Three core pillars. One high bar.
               </h2>
-              <p className="text-[14px] md:text-[15px] text-deep-graphite/55 leading-relaxed">
+              <p className="text-sm md:text-base font-bold text-black/85 leading-relaxed">
                 Bepel focuses on web &amp; app development, e-commerce, and SEO — engineered
                 together so your site looks sharp, converts well, and gets found.
               </p>
-            </motion.div>
+            </div>
 
-            {/* Right — category list */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={stagger}
-              className="md:col-span-8"
-            >
-              {CATEGORIES.map((item) => (
+            <div className="md:col-span-8 flex flex-col gap-4">
+              {CATEGORIES.map((item, i) => (
                 <motion.div
                   key={item.n}
-                  variants={childFade}
-                  className="group flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-8 py-6 border-t border-deep-graphite/10 cursor-default"
-                  initial="rest"
-                  whileHover="hover"
-                  animate="rest"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.65, ease: CHAOS_EASE, delay: i * 0.06 }}
+                  className="chaos-card bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between"
                 >
-                  <motion.span
-                    className="text-[11px] font-mono tabular-nums text-deep-graphite shrink-0"
-                    variants={{ rest: { opacity: 0.2 }, hover: { opacity: 1 } }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {item.n}
-                  </motion.span>
-
-                  <motion.h3
-                    className="text-[19px] md:text-[21px] font-aftenscreen font-bold tracking-tight text-deep-graphite shrink-0"
-                    variants={{ rest: { x: 0 }, hover: { x: 6 } }}
-                    transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                  >
-                    {item.label}
-                  </motion.h3>
-
-                  <p className="text-[14px] md:text-[15px] text-deep-graphite/50 leading-relaxed sm:pt-0.5">
+                  <div className="flex items-center gap-4">
+                    <span className="px-3 py-1 bg-[#FF00FF] border-2 border-black font-mono text-xs font-black">
+                      {item.n}
+                    </span>
+                    <h3 className="text-xl md:text-2xl font-display font-black uppercase text-black">
+                      {item.label}
+                    </h3>
+                  </div>
+                  <p className="text-sm md:text-base font-medium text-black/80 max-w-md">
                     {item.desc}
                   </p>
                 </motion.div>
               ))}
-              <div className="border-t border-deep-graphite/10" />
-            </motion.div>
-
+            </div>
           </div>
         </section>
 
-        <Divider />
-
-        {/* ══════════════════════════════════════════════════════════════════
-            5 — SELECTED WORK
-        ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 py-20 md:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
-
-            {/* Left */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={slideLeft}
-              className="lg:col-span-5"
-            >
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
+        {/* 5 — SELECTED WORK */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pb-16 md:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5">
+              <span className="px-3 py-1 bg-[#FFFF00] border-2 border-black font-mono text-xs font-black uppercase">
                 SELECTED WORK
-              </p>
-              <h2 className="text-[40px] sm:text-[48px] md:text-[56px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite mb-6">
-                Craft Shown<br />In Practice.
-              </h2>
-              <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
+              </span>
+              <SplitText
+                text="CRAFT SHOWN IN PRACTICE."
+                mode="words"
+                as="h2"
+                className="mt-4 text-[38px] sm:text-[48px] font-display font-black leading-[0.9] uppercase text-black"
+              />
+              <p className="mt-4 text-base font-bold text-black/80">
                 Every build we deliver is held to the same standard of speed,
                 clarity, and technical polish — exemplified by our case studies.
               </p>
               <Link
-                href="/#services-section"
-                className="inline-flex items-center gap-2 mt-8 pb-0.5 border-b border-deep-graphite/25 text-[13px] font-mono font-bold tracking-wider uppercase text-deep-graphite hover:border-deep-graphite transition-colors duration-200"
+                href="/services"
+                className="chaos-btn bg-[#00FF00] text-black px-5 py-3 text-xs mt-6 inline-block hover:bg-[#FFFF00]"
               >
-                Explore our services <span>→</span>
+                Explore Services →
               </Link>
-            </motion.div>
+            </div>
 
-            {/* Right — case studies */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={stagger}
-              className="lg:col-span-7"
-            >
-              {CASE_STUDIES.map((study, i) => (
-                <motion.div
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              {CASE_STUDIES.map((study) => (
+                <RetroWindow
                   key={study.name}
-                  variants={childFade}
-                  className={`flex items-center justify-between gap-6 py-6 border-t border-deep-graphite/10 ${i === CASE_STUDIES.length - 1 ? "border-b" : ""
-                    }`}
+                  title="FEATURED_CASE_STUDY"
+                  barColor="bg-[#0000FF]"
+                  barTextColor="text-[#FFFF00]"
+                  badge={study.status}
+                  badgeColor="bg-[#00FF00]"
+                  bodyBg="bg-white"
+                  bodyClassName="p-6 flex flex-wrap items-center justify-between gap-4"
                 >
-                  <div className="flex items-center gap-5">
-                    <span className="text-[10px] font-mono font-bold tracking-widest leading-none px-2 py-0.5 shrink-0 bg-deep-graphite text-white">
-                      {study.status}
-                    </span>
-
+                  <div>
                     <Link
                       href={study.href}
-                      className="text-[19px] md:text-[21px] font-aftenscreen font-bold tracking-tight text-deep-graphite hover:text-deep-graphite/60 transition-colors duration-200"
+                      className="text-3xl font-display font-black uppercase text-black hover:bg-[#FFFF00] px-1 transition-colors"
                     >
-                      {study.name}
+                      {study.name} →
                     </Link>
+                    <p className="font-mono text-xs font-bold uppercase text-black/70 mt-1">
+                      {study.category}
+                    </p>
                   </div>
-
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/30 shrink-0">
-                    {study.category}
-                  </span>
-                </motion.div>
+                  <Link
+                    href={study.href}
+                    className="chaos-btn bg-[#FF00FF] text-black px-4 py-2 text-xs"
+                  >
+                    Open Case Study
+                  </Link>
+                </RetroWindow>
               ))}
-
-              <motion.p
-                variants={childFade}
-                className="mt-6 text-[12px] font-mono text-deep-graphite/30 tracking-wide"
-              >
-                Available for custom web, e-commerce, and SEO engagements.
-              </motion.p>
-            </motion.div>
-
+            </div>
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════════════════════════════
-            6 — LOOKING AHEAD
-        ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 pb-20 md:pb-28">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={slideUp}
-            className="bg-deep-graphite rounded-[32px] px-8 md:px-16 py-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center"
-          >
-            {/* Left: label + description */}
-            <div className="flex flex-col gap-5">
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-canvas-white/35">
-                LOOKING AHEAD
-              </p>
-              <p className="text-[15px] md:text-[16px] text-canvas-white/55 leading-relaxed">
-                The goal is simple. Build fast, reliable web applications and
-                e-commerce stores that help clients win online.
-              </p>
-              <p className="text-[15px] md:text-[16px] text-canvas-white/55 leading-relaxed">
-                Every launch pairs clean Next.js engineering with technical SEO so
-                your digital presence compounds over time.
-              </p>
+        {/* 6 — LOOKING AHEAD */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pb-20">
+          <div className="relative bg-black border-[4px] border-black shadow-[10px_10px_0_#00FF00] p-8 md:p-14 overflow-hidden">
+            <ChaosShaderCanvas variant="dark" className="absolute inset-0 z-0" />
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+              <div className="flex flex-col gap-4 bg-black/80 border-[3px] border-[#00FF00] p-6">
+                <p className="font-mono text-xs font-black uppercase text-[#00FF00]">
+                  LOOKING AHEAD
+                </p>
+                <p className="text-base md:text-lg font-bold text-white leading-relaxed">
+                  The goal is simple. Build fast, reliable web applications and
+                  e-commerce stores that help clients win online.
+                </p>
+                <p className="text-sm md:text-base font-medium text-white/80 leading-relaxed">
+                  Every launch pairs clean Next.js engineering with technical SEO so
+                  your digital presence compounds over time.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3">
+                {PRINCIPLES.map((item, i) => (
+                  <motion.p
+                    key={item}
+                    initial={{ opacity: 0, x: 24 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, ease: CHAOS_EASE, delay: i * 0.08 }}
+                    className="text-[24px] sm:text-[32px] font-display font-black uppercase bg-[#FFFF00] text-black border-[3px] border-black shadow-[4px_4px_0_#FF00FF] px-4 py-2 w-fit"
+                  >
+                    {item}
+                  </motion.p>
+                ))}
+              </div>
             </div>
-
-            {/* Right: principles */}
-            <div className="flex flex-col gap-1">
-              {PRINCIPLES.map((item, i) => (
-                <motion.p
-                  key={i}
-                  initial={{ opacity: 0, x: 24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, ease, delay: i * 0.09 }}
-                  className="text-[30px] sm:text-[36px] md:text-[40px] font-aftenscreen font-black tracking-tight text-canvas-white leading-[1.1]"
-                >
-                  {item}
-                </motion.p>
-              ))}
-            </div>
-
-          </motion.div>
+          </div>
         </section>
-
       </main>
 
       <Footer />

@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
-
-// ─── Types ──────────────────────────────────────────────────────────────────
+import SplitText from "@/components/motion/SplitText";
+import RetroWindow from "@/components/chaos/RetroWindow";
+import ChaosShaderCanvas from "@/components/chaos/ChaosShaderCanvas";
+import { CHAOS_EASE } from "@/lib/motion";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -15,14 +17,10 @@ interface FormFields {
   email: string;
   subject: string;
   message: string;
-  website: string; // honeypot — hidden from real users
+  website: string;
 }
 
-type FieldErrors = Partial<
-  Record<Exclude<keyof FormFields, "website">, string>
->;
-
-// ─── Constants ───────────────────────────────────────────────────────────────
+type FieldErrors = Partial<Record<Exclude<keyof FormFields, "website">, string>>;
 
 const SUBJECTS = [
   "Web & App Development",
@@ -35,60 +33,37 @@ const OPEN_TO = [
   {
     label: "Web & App Development",
     desc: "Custom Next.js and React applications tailored to your goals.",
+    bg: "bg-[#00FF00]",
   },
   {
     label: "E-commerce",
     desc: "High-converting storefronts and seamless checkout experiences.",
+    bg: "bg-[#FF00FF]",
   },
   {
     label: "SEO & Growth",
     desc: "Technical SEO, Core Web Vitals, and search visibility.",
+    bg: "bg-[#FFFF00]",
   },
   {
     label: "Partnerships",
     desc: "Long-term engineering and digital growth support.",
+    bg: "bg-[#00FFFF]",
   },
 ];
 
-// ─── Animation Variants ──────────────────────────────────────────────────────
-
-const ease = [0.21, 0.47, 0.32, 0.98] as const;
-
-const slideLeft = {
-  hidden: { opacity: 0, x: -30 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease },
-  },
-};
-
-const slideRight = {
-  hidden: { opacity: 0, x: 30 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease },
-  },
-};
-
-// ─── Shared Input Classes ────────────────────────────────────────────────────
-
 function inputClass(hasError: boolean, extra = "") {
   return [
-    "w-full px-4 py-3.5 bg-white border text-[15px] text-deep-graphite",
-    "placeholder:text-deep-graphite/25 outline-none transition-colors duration-200",
-    "rounded-none disabled:opacity-50 disabled:cursor-not-allowed font-bentonsans",
-    hasError
-      ? "border-red-400 focus:border-red-500"
-      : "border-deep-graphite/15 focus:border-deep-graphite",
+    "w-full px-4 py-3.5 bg-white border-[3px] text-[15px] font-bold text-black",
+    "placeholder:text-black/35 outline-none transition-all duration-150",
+    "rounded-none disabled:opacity-50 disabled:cursor-not-allowed font-sans",
+    "focus:shadow-[4px_4px_0_#FF00FF] focus:-translate-x-0.5 focus:-translate-y-0.5",
+    hasError ? "border-[#FF5733] bg-[#FF5733]/10" : "border-black",
     extra,
   ]
     .filter(Boolean)
     .join(" ");
 }
-
-// ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function ContactPage() {
   const [form, setForm] = useState<FormFields>({
@@ -101,8 +76,6 @@ export default function ContactPage() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-  // ── Validation ─────────────────────────────────────────────────────────────
 
   function validate(): boolean {
     const errors: FieldErrors = {};
@@ -133,18 +106,11 @@ export default function ContactPage() {
     return Object.keys(errors).length === 0;
   }
 
-  // ── Handlers ───────────────────────────────────────────────────────────────
-
-  function handleChange(
-    field: keyof FormFields,
-    value: string
-  ) {
+  function handleChange(field: keyof FormFields, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
-    // Clear field error as the user types
     if (field !== "website" && fieldErrors[field as keyof FieldErrors]) {
       setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
     }
-    // Clear global error when user re-engages
     if (status === "error") setStatus("idle");
   }
 
@@ -172,9 +138,7 @@ export default function ContactPage() {
     } catch (err) {
       setStatus("error");
       setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again."
+        err instanceof Error ? err.message : "Something went wrong. Please try again."
       );
     }
   }
@@ -188,537 +152,328 @@ export default function ContactPage() {
 
   const isLoading = status === "loading";
 
-  // ── Render ─────────────────────────────────────────────────────────────────
-
   return (
-    <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
+    <div className="min-h-screen bg-[#FFFDF5] text-black flex flex-col selection:bg-[#FF00FF] selection:text-[#FFFF00]">
       <Navbar />
 
-      <main className="flex-grow pt-24 md:pt-30">
-
-        {/* ── Hero ─────────────────────────────────────────────────────────── */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 pt-12 pb-12 md:pt-16 md:pb-16">
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease }}
-            className="mb-7"
-          >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-deep-graphite/20 bg-white">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="6" cy="6" r="2" fill="currentColor" />
-              </svg>
-              <span className="text-[12px] font-semibold tracking-widest uppercase text-deep-graphite">
-                CONTACT
-              </span>
+      <main className="flex-grow pt-24 md:pt-28">
+        {/* Hero */}
+        <section className="relative border-b-[4px] border-black overflow-x-clip">
+          <ChaosShaderCanvas variant="hero" className="absolute inset-0 z-0 opacity-75" />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pt-10 pb-12 md:py-16">
+            <span className="inline-block px-3.5 py-1.5 bg-[#FF00FF] border-[3px] border-black shadow-[4px_4px_0_#000] font-mono text-xs font-black uppercase tracking-widest mb-6 -rotate-2">
+              ★ CONTACT BEPEL
+            </span>
+            <div className="bg-[#FFFF00] border-[4px] border-black shadow-[10px_10px_0_#000] px-5 py-3 w-fit rotate-1">
+              <SplitText
+                text="LET'S TALK."
+                mode="chars"
+                as="h1"
+                immediate
+                chaosRotate
+                className="text-[48px] sm:text-[74px] md:text-[102px] font-display font-black leading-[0.88] tracking-tighter text-black uppercase"
+              />
             </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: 0.05 }}
-            className="text-[52px] sm:text-[70px] md:text-[88px] lg:text-[108px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite"
-          >
-            Let&rsquo;s talk.
-          </motion.h1>
-
+          </div>
         </section>
 
-        {/* ── Divider ──────────────────────────────────────────────────────── */}
-        <div className="w-full max-w-[1440px] mx-auto px-6">
-          <div className="border-t border-deep-graphite/10 w-full" />
-        </div>
-
-        {/* ── Main Grid ────────────────────────────────────────────────────── */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
-
-            {/* ── Left: Contact Info ────────────────────────────────────── */}
+        {/* Main Grid */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-14 md:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left: Direct Contact */}
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={slideLeft}
-              className="lg:col-span-5 flex flex-col gap-10 order-last lg:order-first"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.75, ease: CHAOS_EASE }}
+              className="lg:col-span-5 flex flex-col gap-6 order-last lg:order-first"
             >
-
-              {/* "Let's Build Something Useful" */}
-              <div className="flex flex-col gap-4">
-                <h2 className="text-[26px] md:text-[30px] font-aftenscreen font-bold leading-tight tracking-tight text-deep-graphite">
-                  Let&rsquo;s Build<br />Something Useful.
-                </h2>
-                <p className="text-[15px] md:text-[16px] text-deep-graphite/65 leading-relaxed">
-                  Whether you need a custom web app, an e-commerce store, or
-                  stronger SEO rankings — I&rsquo;d love to hear about your project.
-                </p>
-              </div>
-
-              <div className="w-full h-px bg-deep-graphite/10" />
-
-              {/* Direct contact */}
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-col gap-2">
-                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
-                    Direct email
+              <RetroWindow
+                title="DIRECT_LINES.TXT"
+                barColor="bg-[#00FF00]"
+                badge="48H REPLY"
+                badgeColor="bg-[#FFFF00]"
+                bodyBg="bg-white"
+                bodyClassName="p-6 flex flex-col gap-5"
+              >
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-display font-black uppercase leading-tight">
+                    Let&rsquo;s Build Something Useful.
+                  </h2>
+                  <p className="text-sm md:text-base font-medium text-black/80 mt-2">
+                    Whether you need a custom web app, an e-commerce store, or
+                    stronger SEO rankings — I&rsquo;d love to hear about your project.
                   </p>
-                  <Link
-                    href="mailto:bepelofficial@gmail.com"
-                    className="text-[16px] md:text-[17px] font-medium text-deep-graphite border-b border-deep-graphite/20 pb-0.5 w-fit hover:border-deep-graphite transition-colors duration-200"
-                  >
-                    bepelofficial@gmail.com
-                  </Link>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
-                    Contact number
-                  </p>
-                  <Link
-                    href="tel:+919159644947"
-                    className="text-[16px] md:text-[17px] font-medium text-deep-graphite border-b border-deep-graphite/20 pb-0.5 w-fit hover:border-deep-graphite transition-colors duration-200"
-                  >
-                    91596 44947
-                  </Link>
-                </div>
-              </div>
-
-              <div className="w-full h-px bg-deep-graphite/10" />
-
-              {/* Open to */}
-              <div className="flex flex-col gap-5">
-                <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
-                  Open to
-                </p>
-                <div className="flex flex-col gap-0">
-                  {OPEN_TO.map((item, i) => (
-                    <motion.div
-                      key={item.label}
-                      className="flex items-start gap-4 py-3 cursor-default"
-                      initial="rest"
-                      whileHover="hover"
-                      animate="rest"
+                <div className="border-t-2 border-black pt-4 flex flex-col gap-3">
+                  <div>
+                    <p className="font-mono text-[11px] font-black uppercase text-black/60">
+                      Direct email
+                    </p>
+                    <Link
+                      href="mailto:bepelofficial@gmail.com"
+                      className="inline-block mt-1 px-2 py-1 bg-[#FFFF00] border-2 border-black font-mono text-sm font-black hover:bg-[#FF00FF]"
                     >
-                      <motion.span
-                        className="text-[11px] font-mono tabular-nums w-5 shrink-0 mt-0.5 text-deep-graphite"
-                        variants={{
-                          rest: { opacity: 0.3 },
-                          hover: { opacity: 1 },
-                        }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </motion.span>
-                      <motion.div
-                        variants={{ rest: { x: 0 }, hover: { x: 8 } }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 28,
-                        }}
-                      >
-                        <p className="text-[14px] md:text-[15px] font-semibold text-deep-graphite leading-snug">
-                          {item.label}
-                        </p>
-                        <p className="text-[13px] text-deep-graphite/50 mt-0.5">
-                          {item.desc}
-                        </p>
-                      </motion.div>
-                    </motion.div>
-                  ))}
+                      bepelofficial@gmail.com
+                    </Link>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] font-black uppercase text-black/60">
+                      Contact number
+                    </p>
+                    <Link
+                      href="tel:+919159644947"
+                      className="inline-block mt-1 px-2 py-1 bg-[#00FFFF] border-2 border-black font-mono text-sm font-black hover:bg-[#00FF00]"
+                    >
+                      91596 44947
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </RetroWindow>
 
+              <div className="flex flex-col gap-3">
+                <p className="font-mono text-xs font-black uppercase bg-black text-[#00FF00] px-2.5 py-1 w-fit">
+                  OPEN TO
+                </p>
+                {OPEN_TO.map((item, i) => (
+                  <div
+                    key={item.label}
+                    className={`${item.bg} border-[3px] border-black shadow-[4px_4px_0_#000] p-4`}
+                    style={{ transform: i % 2 === 0 ? "rotate(-0.8deg)" : "rotate(0.8deg)" }}
+                  >
+                    <p className="font-display font-black text-base uppercase text-black">
+                      {`${String(i + 1).padStart(2, "0")} // ${item.label}`}
+                    </p>
+                    <p className="text-xs sm:text-sm font-bold text-black/85 mt-1">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
-            {/* ── Right: Form ───────────────────────────────────────────── */}
+            {/* Right: Form Window */}
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={slideRight}
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.75, ease: CHAOS_EASE }}
               className="lg:col-span-7 order-first lg:order-last"
             >
-              <AnimatePresence mode="wait">
-
-                {/* ── Success State ─────────────────────────────────────── */}
-                {status === "success" ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -16 }}
-                    transition={{ duration: 0.5, ease }}
-                    className="flex flex-col items-start gap-6 py-12 md:py-16"
-                  >
-                    {/* Check icon */}
-                    <div className="w-12 h-12 rounded-full bg-deep-graphite flex items-center justify-center shrink-0">
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M5 12L10 17L19 8"
-                          stroke="white"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <h3 className="text-[28px] md:text-[36px] font-aftenscreen font-bold tracking-tight text-deep-graphite leading-tight">
-                        Message received.
+              <RetroWindow
+                title="SEND_BRIEF.FORM"
+                barColor="bg-[#FF00FF]"
+                badge="SECURE"
+                badgeColor="bg-[#00FF00]"
+                bodyBg="bg-white"
+                bodyClassName="p-6 sm:p-8"
+              >
+                <AnimatePresence mode="wait">
+                  {status === "success" ? (
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.45, ease: CHAOS_EASE }}
+                      className="flex flex-col items-start gap-5 py-8"
+                    >
+                      <div className="px-4 py-2 bg-[#00FF00] border-[3px] border-black shadow-[4px_4px_0_#000] font-mono text-sm font-black uppercase">
+                        ✓ MESSAGE RECEIVED
+                      </div>
+                      <h3 className="text-3xl font-display font-black uppercase">
+                        We got your brief!
                       </h3>
-                      <p className="text-[15px] md:text-[16px] text-deep-graphite/60 mt-3 leading-relaxed max-w-sm">
-                        Thanks for reaching out. I&rsquo;ll get back to you as
-                        soon as possible.
+                      <p className="text-base font-medium text-black/80 max-w-sm">
+                        Thanks for reaching out. I&rsquo;ll get back to you as soon as possible.
                       </p>
-                    </div>
-
-                    <button
-                      onClick={reset}
-                      className="text-[13px] font-mono tracking-wider uppercase text-deep-graphite/45 hover:text-deep-graphite border-b border-transparent hover:border-deep-graphite/30 transition-all duration-200 pb-0.5"
-                    >
-                      Send another message →
-                    </button>
-                  </motion.div>
-
-                ) : (
-
-                  /* ── Form ─────────────────────────────────────────────── */
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25 }}
-                    onSubmit={handleSubmit}
-                    noValidate
-                    aria-label="Contact form"
-                    className="flex flex-col gap-7"
-                  >
-
-                    {/* Honeypot — visually hidden, never filled by real users */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: "absolute",
-                        left: "-9999px",
-                        width: "1px",
-                        height: "1px",
-                        overflow: "hidden",
-                      }}
-                    >
-                      <label htmlFor="hp-website">Website</label>
-                      <input
-                        id="hp-website"
-                        type="text"
-                        name="website"
-                        value={form.website}
-                        onChange={(e) => handleChange("website", e.target.value)}
-                        tabIndex={-1}
-                        autoComplete="off"
-                      />
-                    </div>
-
-                    {/* Name + Email */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                      {/* Name */}
-                      <div className="flex flex-col gap-1.5">
-                        <label
-                          htmlFor="contact-name"
-                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
-                        >
-                          Name <span aria-hidden="true" className="text-deep-graphite/40">*</span>
-                        </label>
-                        <input
-                          id="contact-name"
-                          type="text"
-                          value={form.name}
-                          onChange={(e) => handleChange("name", e.target.value)}
-                          placeholder="Your name"
-                          autoComplete="name"
-                          aria-required="true"
-                          aria-invalid={!!fieldErrors.name}
-                          aria-describedby={
-                            fieldErrors.name ? "error-name" : undefined
-                          }
-                          disabled={isLoading}
-                          className={inputClass(!!fieldErrors.name)}
-                        />
-                        {fieldErrors.name && (
-                          <p
-                            id="error-name"
-                            role="alert"
-                            className="text-[12px] text-red-500 font-medium"
-                          >
-                            {fieldErrors.name}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Email */}
-                      <div className="flex flex-col gap-1.5">
-                        <label
-                          htmlFor="contact-email"
-                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
-                        >
-                          Email <span aria-hidden="true" className="text-deep-graphite/40">*</span>
-                        </label>
-                        <input
-                          id="contact-email"
-                          type="email"
-                          value={form.email}
-                          onChange={(e) => handleChange("email", e.target.value)}
-                          placeholder="your@email.com"
-                          autoComplete="email"
-                          aria-required="true"
-                          aria-invalid={!!fieldErrors.email}
-                          aria-describedby={
-                            fieldErrors.email ? "error-email" : undefined
-                          }
-                          disabled={isLoading}
-                          className={inputClass(!!fieldErrors.email)}
-                        />
-                        {fieldErrors.email && (
-                          <p
-                            id="error-email"
-                            role="alert"
-                            className="text-[12px] text-red-500 font-medium"
-                          >
-                            {fieldErrors.email}
-                          </p>
-                        )}
-                      </div>
-
-                    </div>
-
-                    {/* Subject */}
-                    <div className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor="contact-subject"
-                        className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
+                      <button
+                        onClick={reset}
+                        className="chaos-btn bg-[#FFFF00] text-black px-5 py-2.5 text-xs cursor-pointer"
                       >
-                        Subject <span aria-hidden="true" className="text-deep-graphite/40">*</span>
-                      </label>
-                      <div className="relative">
+                        Send another message →
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      key="form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      onSubmit={handleSubmit}
+                      noValidate
+                      aria-label="Contact form"
+                      className="flex flex-col gap-6"
+                    >
+                      {/* Honeypot */}
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          position: "absolute",
+                          left: "-9999px",
+                          width: "1px",
+                          height: "1px",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <label htmlFor="hp-website">Website</label>
+                        <input
+                          id="hp-website"
+                          type="text"
+                          name="website"
+                          value={form.website}
+                          onChange={(e) => handleChange("website", e.target.value)}
+                          tabIndex={-1}
+                          autoComplete="off"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-name"
+                            className="font-mono text-xs font-black uppercase"
+                          >
+                            Name *
+                          </label>
+                          <input
+                            id="contact-name"
+                            type="text"
+                            value={form.name}
+                            onChange={(e) => handleChange("name", e.target.value)}
+                            placeholder="Your name"
+                            autoComplete="name"
+                            aria-required="true"
+                            aria-invalid={!!fieldErrors.name}
+                            disabled={isLoading}
+                            className={inputClass(!!fieldErrors.name)}
+                          />
+                          {fieldErrors.name && (
+                            <p role="alert" className="text-xs font-mono font-bold text-[#FF5733]">
+                              {fieldErrors.name}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-email"
+                            className="font-mono text-xs font-black uppercase"
+                          >
+                            Email *
+                          </label>
+                          <input
+                            id="contact-email"
+                            type="email"
+                            value={form.email}
+                            onChange={(e) => handleChange("email", e.target.value)}
+                            placeholder="your@email.com"
+                            autoComplete="email"
+                            aria-required="true"
+                            aria-invalid={!!fieldErrors.email}
+                            disabled={isLoading}
+                            className={inputClass(!!fieldErrors.email)}
+                          />
+                          {fieldErrors.email && (
+                            <p role="alert" className="text-xs font-mono font-bold text-[#FF5733]">
+                              {fieldErrors.email}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-1.5">
+                        <label
+                          htmlFor="contact-subject"
+                          className="font-mono text-xs font-black uppercase"
+                        >
+                          Subject *
+                        </label>
                         <select
                           id="contact-subject"
                           value={form.subject}
-                          onChange={(e) =>
-                            handleChange("subject", e.target.value)
-                          }
+                          onChange={(e) => handleChange("subject", e.target.value)}
                           aria-required="true"
                           aria-invalid={!!fieldErrors.subject}
-                          aria-describedby={
-                            fieldErrors.subject ? "error-subject" : undefined
-                          }
                           disabled={isLoading}
-                          className={inputClass(
-                            !!fieldErrors.subject,
-                            `appearance-none cursor-pointer pr-10 ${form.subject === ""
-                              ? "text-deep-graphite/25"
-                              : "text-deep-graphite"
-                            }`
-                          )}
+                          className={inputClass(!!fieldErrors.subject, "cursor-pointer")}
                         >
                           <option value="" disabled>
                             Select a subject
                           </option>
                           {SUBJECTS.map((s) => (
-                            <option
-                              key={s}
-                              value={s}
-                              className="text-deep-graphite"
-                            >
+                            <option key={s} value={s}>
                               {s}
                             </option>
                           ))}
                         </select>
-
-                        {/* Custom chevron */}
-                        <div
-                          className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-deep-graphite/40"
-                          aria-hidden="true"
-                        >
-                          <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
-                            <path
-                              d="M1 1L7 7L13 1"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </div>
+                        {fieldErrors.subject && (
+                          <p role="alert" className="text-xs font-mono font-bold text-[#FF5733]">
+                            {fieldErrors.subject}
+                          </p>
+                        )}
                       </div>
-                      {fieldErrors.subject && (
-                        <p
-                          id="error-subject"
-                          role="alert"
-                          className="text-[12px] text-red-500 font-medium"
-                        >
-                          {fieldErrors.subject}
-                        </p>
-                      )}
-                    </div>
 
-                    {/* Message */}
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center justify-between">
-                        <label
-                          htmlFor="contact-message"
-                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
+                      <div className="flex flex-col gap-1.5">
+                        <div className="flex items-center justify-between">
+                          <label
+                            htmlFor="contact-message"
+                            className="font-mono text-xs font-black uppercase"
+                          >
+                            Message *
+                          </label>
+                          <span className="font-mono text-xs font-bold text-black/60 tabular-nums">
+                            {form.message.length}/5000
+                          </span>
+                        </div>
+                        <textarea
+                          id="contact-message"
+                          value={form.message}
+                          onChange={(e) => handleChange("message", e.target.value)}
+                          placeholder="What are we building?"
+                          rows={5}
+                          aria-required="true"
+                          aria-invalid={!!fieldErrors.message}
+                          disabled={isLoading}
+                          className={inputClass(!!fieldErrors.message, "resize-none")}
+                        />
+                        {fieldErrors.message && (
+                          <p role="alert" className="text-xs font-mono font-bold text-[#FF5733]">
+                            {fieldErrors.message}
+                          </p>
+                        )}
+                      </div>
+
+                      {status === "error" && errorMessage && (
+                        <div
+                          role="alert"
+                          className="p-3 bg-[#FF5733] text-black border-[3px] border-black font-mono text-xs font-black"
                         >
-                          Message <span aria-hidden="true" className="text-deep-graphite/40">*</span>
-                        </label>
-                        <span
-                          className={`text-[11px] font-mono tabular-nums ${form.message.length > 4500
-                              ? "text-red-400"
-                              : "text-deep-graphite/25"
-                            }`}
-                          aria-live="polite"
-                          aria-label={`${form.message.length} of 5000 characters`}
+                          ERROR: {errorMessage}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-4 pt-2">
+                        <button
+                          type="submit"
+                          disabled={isLoading}
+                          aria-busy={isLoading}
+                          className="chaos-btn bg-[#00FF00] text-black px-8 py-4 text-xs cursor-pointer hover:bg-[#FFFF00] disabled:opacity-50"
                         >
-                          {form.message.length}/5000
+                          {isLoading ? "Sending…" : "Send Message →"}
+                        </button>
+                        <span className="font-mono text-xs font-bold uppercase text-black/60">
+                          Replies within 48 hours.
                         </span>
                       </div>
-                      <textarea
-                        id="contact-message"
-                        value={form.message}
-                        onChange={(e) =>
-                          handleChange("message", e.target.value)
-                        }
-                        placeholder="What's on your mind?"
-                        rows={6}
-                        aria-required="true"
-                        aria-invalid={!!fieldErrors.message}
-                        aria-describedby={
-                          fieldErrors.message ? "error-message" : undefined
-                        }
-                        disabled={isLoading}
-                        className={inputClass(!!fieldErrors.message, "resize-none")}
-                      />
-                      {fieldErrors.message && (
-                        <p
-                          id="error-message"
-                          role="alert"
-                          className="text-[12px] text-red-500 font-medium"
-                        >
-                          {fieldErrors.message}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Error banner */}
-                    <AnimatePresence>
-                      {status === "error" && errorMessage && (
-                        <motion.div
-                          key="error-banner"
-                          initial={{ opacity: 0, y: -8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{ duration: 0.25, ease }}
-                          role="alert"
-                          aria-live="assertive"
-                          className="flex items-start gap-3 px-4 py-3 border border-red-200 bg-red-50"
-                        >
-                          <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                            className="shrink-0 mt-0.5 text-red-500"
-                          >
-                            <circle
-                              cx="12"
-                              cy="12"
-                              r="10"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                            />
-                            <path
-                              d="M12 8v4M12 16h.01"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                          <p className="text-[13px] text-red-600 font-medium leading-relaxed">
-                            {errorMessage}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Submit row */}
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 pt-1">
-                      <button
-                        type="submit"
-                        disabled={isLoading}
-                        aria-busy={isLoading}
-                        className="bg-deep-graphite text-canvas-white px-8 py-4 text-[12px] hover:cursor-pointer font-mono font-bold tracking-[0.2em] uppercase hover:bg-deep-graphite/85 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 w-full sm:w-auto"
-                      >
-                        {isLoading ? (
-                          <>
-                            {/* Spinner */}
-                            <svg
-                              className="animate-spin w-4 h-4 shrink-0"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              aria-hidden="true"
-                            >
-                              <circle
-                                cx="12"
-                                cy="12"
-                                r="10"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                className="opacity-20"
-                              />
-                              <path
-                                d="M22 12a10 10 0 00-10-10"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                className="opacity-80"
-                              />
-                            </svg>
-                            Sending…
-                          </>
-                        ) : (
-                          "Send Message"
-                        )}
-                      </button>
-
-                      <p className="text-[11px] font-mono text-deep-graphite/30 tracking-wide">
-                        I&rsquo;ll reply within 48 hours.
-                      </p>
-                    </div>
-
-                  </motion.form>
-                )}
-              </AnimatePresence>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </RetroWindow>
             </motion.div>
-
           </div>
         </section>
-
       </main>
 
       <Footer />

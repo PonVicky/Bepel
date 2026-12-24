@@ -56,7 +56,7 @@ export default function Hero() {
 
           {/* Badge */}
           <p className="text-[11px] uppercase tracking-[0.22em] text-medium-gray-highlight mb-8 animate-reveal">
-            Web, E-commerce & SEO Studio
+            Web, E-commerce &amp; SEO Team
           </p>
 
           {/* Headline */}
@@ -130,7 +130,7 @@ export default function Hero() {
             <div />
             <div className="max-w-[600px] text-right flex flex-col items-end">
               <p className="text-caption uppercase tracking-wider text-medium-gray-highlight mb-4 animate-reveal delay-1">
-                Web, E-commerce &amp; SEO Studio
+                Web, E-commerce &amp; SEO Team
               </p>
               <p className="text-body text-soft-gray-highlight max-w-[400px] animate-reveal delay-2 leading-tight uppercase">
                 We build custom web &amp; app experiences, e-commerce stores, and SEO strategies that grow your business.

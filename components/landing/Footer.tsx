@@ -27,7 +27,7 @@ export default function Footer() {
           {/* Column 1 */}
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <span className="font-bold text-deep-graphite">Studio</span>
+              <span className="font-bold text-deep-graphite">Team</span>
               <Link href="/about" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
                 About
               </Link>

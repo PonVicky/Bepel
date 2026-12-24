@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { FEATURED_SERVICE, SECONDARY_SERVICES } from "@/lib/services-data";
 
 const slideUp = {
   hidden: { opacity: 0, y: 30 },
@@ -12,34 +13,6 @@ const slideUp = {
     transition: { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] as const },
   },
 };
-
-const FEATURED_SERVICE = {
-  number: "01",
-  category: "NEXT.JS · REACT",
-  name: "Custom Web & App Development",
-  description:
-    "Fast, scalable web applications and marketing websites engineered with Next.js, React, and TypeScript.",
-  image: "/images/service_images/WEBSITEimg.png",
-};
-
-const SECONDARY_SERVICES = [
-  {
-    number: "02",
-    category: "STOREFRONTS · CHECKOUT",
-    name: "E-commerce Development",
-    description:
-      "Conversion-focused online storefronts with seamless product discovery, cart flows, and checkout integration.",
-    image: "/images/service_images/E-Commerece.png",
-  },
-  {
-    number: "03",
-    category: "TECHNICAL SEO · VITALS",
-    name: "SEO & Search Growth",
-    description:
-      "Technical SEO, structured data, metadata architecture, and Core Web Vitals optimization built to rank.",
-    image: "/images/service_images/SEOimg.png",
-  },
-];
 
 export default function Services() {
   return (
@@ -157,7 +130,7 @@ export default function Services() {
                 <div className="w-full h-px bg-deep-graphite/10 my-5" />
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
                 >
                   Inquire <span>→</span>
                 </Link>

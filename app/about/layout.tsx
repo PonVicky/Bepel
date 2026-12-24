@@ -10,23 +10,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://bepel.in/about",
-    title: "About Bepel — Web, E-commerce & SEO Studio",
+    title: "About Bepel — Web, E-commerce & SEO Team",
     description:
-      "Bepel is an independent digital service studio specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
+      "Bepel is a collaborative digital team specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "About Bepel — Web, E-commerce & SEO Studio",
+        alt: "About Bepel — Web, E-commerce & SEO Team",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Bepel — Web, E-commerce & SEO Studio",
+    title: "About Bepel — Web, E-commerce & SEO Team",
     description:
-      "Bepel is an independent digital service studio specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
+      "Bepel is a collaborative digital team specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
     images: ["/og.png"],
   },
 };
@@ -46,7 +46,7 @@ export default function AboutLayout({
             "@type": "AboutPage",
             name: "About Bepel",
             description:
-              "Bepel is an independent digital service studio offering custom web & app development, e-commerce storefronts, and technical SEO.",
+              "Bepel is a collaborative digital team offering custom web & app development, e-commerce storefronts, and technical SEO.",
             url: "https://bepel.in/about",
             isPartOf: {
               "@type": "WebSite",

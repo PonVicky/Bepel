@@ -5,6 +5,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
+import {
+  FEATURED_SERVICE,
+  SECONDARY_SERVICES,
+  FEATURED_WEBSITES,
+} from "@/lib/services-data";
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -16,45 +21,6 @@ const slideUp = {
     transition: { duration: 0.6, ease },
   },
 };
-
-const FEATURED_SERVICE = {
-  number: "01",
-  category: "NEXT.JS · REACT",
-  name: "Custom Web & App Development",
-  description:
-    "Fast, scalable web applications and marketing websites engineered with Next.js, React, and TypeScript.",
-  image: "/images/service_images/WEBSITEimg.png",
-};
-
-const SECONDARY_SERVICES = [
-  {
-    number: "02",
-    category: "STOREFRONTS · CHECKOUT",
-    name: "E-commerce Development",
-    description:
-      "Conversion-focused online storefronts with seamless product discovery, cart flows, and checkout integration.",
-    image: "/images/service_images/E-Commerece.png",
-  },
-  {
-    number: "03",
-    category: "TECHNICAL SEO · VITALS",
-    name: "SEO & Search Growth",
-    description:
-      "Technical SEO, structured data, metadata architecture, and Core Web Vitals optimization built to rank.",
-    image: "/images/service_images/SEOimg.png",
-  },
-];
-
-const FEATURED_WEBSITES = [
-  {
-    number: "01",
-    name: "Portfolio",
-    url: "https://benevolent-pavlova-0db68b.netlify.app/",
-    description:
-      "A clean, responsive portfolio website crafted under Bepel with modern layout, smooth interactions, and fast performance.",
-    category: "Website · Bepel",
-  },
-];
 
 export default function ServicesPage() {
   return (
@@ -192,40 +158,51 @@ export default function ServicesPage() {
             </h2>
           </div>
 
-          <div className="flex flex-col gap-0">
-            {FEATURED_WEBSITES.map((site, i) => (
+          <div className="flex flex-col gap-6">
+            {FEATURED_WEBSITES.map((site) => (
               <div
                 key={site.name}
-                className={`flex flex-col md:flex-row md:items-center justify-between gap-4 py-8 border-t border-deep-graphite/10 ${
-                  i === FEATURED_WEBSITES.length - 1 ? "border-b" : ""
-                }`}
+                className="rounded-2xl border border-deep-graphite/10 bg-white p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs"
               >
-                <div className="flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                  <span className="text-[12px] font-mono font-bold tracking-widest text-deep-graphite/40 shrink-0">
-                    {site.number}
-                  </span>
-                  <div>
-                    <h3 className="text-[22px] md:text-[28px] font-semibold text-deep-graphite tracking-tight font-aftenscreen">
-                      {site.name}
-                    </h3>
-                    <p className="text-[14px] md:text-[16px] text-deep-graphite/60 mt-2 max-w-2xl leading-relaxed">
-                      {site.description}
-                    </p>
+                <div className="lg:col-span-6 flex flex-col items-start">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="px-2.5 py-0.5 rounded-full bg-deep-graphite/5 text-[11px] font-mono font-bold text-deep-graphite/60">
+                      {site.number}
+                    </span>
+                    <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/45">
+                      {site.category}
+                    </span>
                   </div>
-                </div>
-                <div className="flex items-center gap-6 shrink-0">
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/40">
-                    {site.category}
-                  </span>
+                  <h3 className="text-[24px] md:text-[32px] font-semibold text-deep-graphite tracking-tight font-aftenscreen">
+                    {site.name}
+                  </h3>
+                  <p className="text-[14px] md:text-[16px] text-deep-graphite/65 mt-3 max-w-xl leading-relaxed">
+                    {site.description}
+                  </p>
+                  <div className="w-full h-px bg-deep-graphite/10 my-6" />
                   <a
                     href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 pb-0.5 border-b border-deep-graphite/30 text-[12px] font-mono tracking-wider uppercase font-bold text-deep-graphite hover:border-deep-graphite transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
                   >
                     Visit Site <span>↗</span>
                   </a>
                 </div>
+
+                {site.image && (
+                  <div className="lg:col-span-6">
+                    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#f4f6fb]">
+                      <Image
+                        src={site.image}
+                        alt={site.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 45vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>

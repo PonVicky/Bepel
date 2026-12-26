@@ -156,7 +156,7 @@ export default function ManifestDailyProductPage() {
             >
               <div className="relative aspect-[16/10] w-full rounded-[24px] overflow-hidden border border-deep-graphite/10 bg-[#FBF3E7] shadow-sm">
                 <Image
-                  src="/images/websites/manifestdaily-web.png"
+                  src="/images/websites/manifestdaily-web.webp"
                   alt="ManifestDaily official website landing page"
                   fill
                   sizes="(max-width: 1024px) 100vw, 55vw"

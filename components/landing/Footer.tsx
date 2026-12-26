@@ -7,7 +7,7 @@ import MagnetLines from '@/components/MagnetLines';
 
 export default function Footer() {
   return (
-    <footer className=" bg-[#F5F5F5] rounded-t-[32px] p-6 md:p-12 md:pb-0 flex flex-col justify-between overflow-hidden shadow-sm">
+    <footer className="bg-surface-footer rounded-t-[32px] p-6 md:p-12 md:pb-0 flex flex-col justify-between overflow-hidden shadow-sm">
       {/* Top Section: Logo & Nav columns */}
       <div className="flex flex-col md:flex-row justify-between items-start gap-12">
         {/* Left: Logo & Brand Name */}
@@ -23,7 +23,7 @@ export default function Footer() {
         </div>
 
         {/* Right: Columns */}
-        <div className="flex gap-16 md:gap-32 text-[14px]">
+        <div className="flex flex-wrap gap-12 sm:gap-16 md:gap-32 text-[14px]">
           {/* Column 1 */}
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
@@ -31,23 +31,17 @@ export default function Footer() {
               <Link href="/about" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
                 About
               </Link>
-              <Link href="/#services-section" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
+              <Link href="/services" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
                 Services
               </Link>
               <Link href="/work/stroky" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
                 Case Studies
               </Link>
             </div>
-            <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/50 font-medium">
-              <Link href="#" className="hover:text-deep-graphite transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="hover:text-deep-graphite transition-colors">
-                Terms of Service
-              </Link>
-              <Link href="#" className="hover:text-deep-graphite transition-colors">
-                Cookie Policy
-              </Link>
+            <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/65 font-medium">
+              <span>Privacy Policy</span>
+              <span>Terms of Service</span>
+              <span>Cookie Policy</span>
             </div>
           </div>
 
@@ -62,10 +56,8 @@ export default function Footer() {
                 Stroky Case Study
               </Link>
             </div>
-            <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/50 font-medium">
-              <Link href="#" className="hover:text-deep-graphite transition-colors">
-                Instagram
-              </Link>
+            <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/65 font-medium">
+              <span>Instagram (Coming soon)</span>
               <Link href="/contact" className="hover:text-deep-graphite transition-colors">
                 Contact
               </Link>
@@ -75,7 +67,7 @@ export default function Footer() {
       </div>
 
       {/* Center Section: Meta copyright info */}
-      <div className="mt-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[12px] text-deep-graphite/50 font-medium pt-8 border-t border-deep-graphite/5">
+      <div className="mt-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[12px] text-deep-graphite/65 font-medium pt-8 border-t border-deep-graphite/5">
         <div>© 2026, Bepel. All rights reserved.</div>
         <div>Based in Madurai. Building globally.</div>
       </div>

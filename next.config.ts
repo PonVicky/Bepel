@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/products",
-        destination: "/#services-section",
+        destination: "/services",
         permanent: true,
       },
       {

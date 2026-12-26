@@ -87,7 +87,7 @@ export default function AboutBepel() {
                 <motion.span
                   className="text-[11px] font-mono tabular-nums w-5 shrink-0"
                   variants={{
-                    rest:  { opacity: 0.3 },
+                    rest:  { opacity: 0.6 },
                     hover: { opacity: 1 },
                   }}
                   transition={{ duration: 0.2 }}
@@ -111,7 +111,7 @@ export default function AboutBepel() {
           </div>
 
           {/* Location */}
-          <p className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/35 mt-2">
+          <p className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/60 mt-2">
             Based in Madurai. Building globally.
           </p>
         </motion.div>

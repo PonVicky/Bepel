@@ -76,8 +76,9 @@ const slideRight = {
 
 function inputClass(hasError: boolean, extra = "") {
   return [
-    "w-full px-4 py-3.5 bg-white border text-[15px] text-deep-graphite",
-    "placeholder:text-deep-graphite/25 outline-none transition-colors duration-200",
+    "w-full px-4 py-3.5 bg-white border text-base sm:text-[15px] text-deep-graphite",
+    "placeholder:text-deep-graphite/55 transition-colors duration-200",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-graphite",
     "rounded-none disabled:opacity-50 disabled:cursor-not-allowed font-bentonsans",
     hasError
       ? "border-red-400 focus:border-red-500"
@@ -130,6 +131,12 @@ export default function ContactPage() {
     }
 
     setFieldErrors(errors);
+    const firstKey = (["name", "email", "subject", "message"] as const).find(
+      (k) => Boolean(errors[k])
+    );
+    if (firstKey) {
+      document.getElementById(`contact-${firstKey}`)?.focus();
+    }
     return Object.keys(errors).length === 0;
   }
 
@@ -194,7 +201,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
       <Navbar />
 
-      <main className="flex-grow pt-24 md:pt-30">
+      <main id="main-content" className="flex-grow pt-24 md:pt-30">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="w-full max-w-[1440px] mx-auto px-6 pt-12 pb-12 md:pt-16 md:pb-16">
@@ -258,7 +265,7 @@ export default function ContactPage() {
                 </h2>
                 <p className="text-[15px] md:text-[16px] text-deep-graphite/65 leading-relaxed">
                   Whether you need a custom web app, an e-commerce store, or
-                  stronger SEO rankings — I&rsquo;d love to hear about your project.
+                  stronger SEO rankings — we&rsquo;d love to hear about your project.
                 </p>
               </div>
 
@@ -267,7 +274,7 @@ export default function ContactPage() {
               {/* Direct contact */}
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
-                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
+                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/60">
                     Direct email
                   </p>
                   <Link
@@ -279,7 +286,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
+                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/60">
                     Contact number
                   </p>
                   <Link
@@ -295,7 +302,7 @@ export default function ContactPage() {
 
               {/* Open to */}
               <div className="flex flex-col gap-5">
-                <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/40">
+                <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/60">
                   Open to
                 </p>
                 <div className="flex flex-col gap-0">
@@ -310,7 +317,7 @@ export default function ContactPage() {
                       <motion.span
                         className="text-[11px] font-mono tabular-nums w-5 shrink-0 mt-0.5 text-deep-graphite"
                         variants={{
-                          rest: { opacity: 0.3 },
+                          rest: { opacity: 0.6 },
                           hover: { opacity: 1 },
                         }}
                         transition={{ duration: 0.2 }}
@@ -328,7 +335,7 @@ export default function ContactPage() {
                         <p className="text-[14px] md:text-[15px] font-semibold text-deep-graphite leading-snug">
                           {item.label}
                         </p>
-                        <p className="text-[13px] text-deep-graphite/50 mt-0.5">
+                        <p className="text-[13px] text-deep-graphite/65 mt-0.5">
                           {item.desc}
                         </p>
                       </motion.div>
@@ -382,15 +389,15 @@ export default function ContactPage() {
                       <h3 className="text-[28px] md:text-[36px] font-aftenscreen font-bold tracking-tight text-deep-graphite leading-tight">
                         Message received.
                       </h3>
-                      <p className="text-[15px] md:text-[16px] text-deep-graphite/60 mt-3 leading-relaxed max-w-sm">
-                        Thanks for reaching out. I&rsquo;ll get back to you as
+                      <p className="text-[15px] md:text-[16px] text-deep-graphite/65 mt-3 leading-relaxed max-w-sm">
+                        Thanks for reaching out. We&rsquo;ll get back to you as
                         soon as possible.
                       </p>
                     </div>
 
                     <button
                       onClick={reset}
-                      className="text-[13px] font-mono tracking-wider uppercase text-deep-graphite/45 hover:text-deep-graphite border-b border-transparent hover:border-deep-graphite/30 transition-all duration-200 pb-0.5"
+                      className="text-[13px] font-mono tracking-wider uppercase text-deep-graphite/65 hover:text-deep-graphite border-b border-transparent hover:border-deep-graphite/30 transition-colors duration-200 pb-0.5"
                     >
                       Send another message →
                     </button>
@@ -441,9 +448,9 @@ export default function ContactPage() {
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="contact-name"
-                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
+                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/65"
                         >
-                          Name <span aria-hidden="true" className="text-deep-graphite/40">*</span>
+                          Name <span aria-hidden="true" className="text-deep-graphite/60">*</span>
                         </label>
                         <input
                           id="contact-name"
@@ -475,9 +482,9 @@ export default function ContactPage() {
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="contact-email"
-                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
+                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/65"
                         >
-                          Email <span aria-hidden="true" className="text-deep-graphite/40">*</span>
+                          Email <span aria-hidden="true" className="text-deep-graphite/60">*</span>
                         </label>
                         <input
                           id="contact-email"
@@ -511,9 +518,9 @@ export default function ContactPage() {
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="contact-subject"
-                        className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
+                        className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/65"
                       >
-                        Subject <span aria-hidden="true" className="text-deep-graphite/40">*</span>
+                        Subject <span aria-hidden="true" className="text-deep-graphite/60">*</span>
                       </label>
                       <div className="relative">
                         <select
@@ -531,7 +538,7 @@ export default function ContactPage() {
                           className={inputClass(
                             !!fieldErrors.subject,
                             `appearance-none cursor-pointer pr-10 ${form.subject === ""
-                              ? "text-deep-graphite/25"
+                              ? "text-deep-graphite/55"
                               : "text-deep-graphite"
                             }`
                           )}
@@ -582,14 +589,14 @@ export default function ContactPage() {
                       <div className="flex items-center justify-between">
                         <label
                           htmlFor="contact-message"
-                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/50"
+                          className="text-[11px] font-mono tracking-[0.18em] uppercase text-deep-graphite/65"
                         >
-                          Message <span aria-hidden="true" className="text-deep-graphite/40">*</span>
+                          Message <span aria-hidden="true" className="text-deep-graphite/60">*</span>
                         </label>
                         <span
                           className={`text-[11px] font-mono tabular-nums ${form.message.length > 4500
-                              ? "text-red-400"
-                              : "text-deep-graphite/25"
+                              ? "text-red-600"
+                              : "text-deep-graphite/60"
                             }`}
                           aria-live="polite"
                           aria-label={`${form.message.length} of 5000 characters`}
@@ -672,7 +679,7 @@ export default function ContactPage() {
                         type="submit"
                         disabled={isLoading}
                         aria-busy={isLoading}
-                        className="bg-deep-graphite text-canvas-white px-8 py-4 text-[12px] hover:cursor-pointer font-mono font-bold tracking-[0.2em] uppercase hover:bg-deep-graphite/85 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 w-full sm:w-auto"
+                        className="bg-deep-graphite text-canvas-white px-8 py-4 text-[12px] hover:cursor-pointer font-mono font-bold tracking-[0.2em] uppercase hover:bg-deep-graphite/85 enabled:active:scale-[0.98] transition-[transform,background-color] duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 w-full sm:w-auto"
                       >
                         {isLoading ? (
                           <>
@@ -706,8 +713,8 @@ export default function ContactPage() {
                         )}
                       </button>
 
-                      <p className="text-[11px] font-mono text-deep-graphite/30 tracking-wide">
-                        I&rsquo;ll reply within 48 hours.
+                      <p className="text-[11px] font-mono text-deep-graphite/60 tracking-wide">
+                        We&rsquo;ll reply within 48 hours.
                       </p>
                     </div>
 

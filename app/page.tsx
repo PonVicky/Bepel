@@ -2,20 +2,22 @@ import Navbar from "@/components/NavBar";
 import Hero from "@/components/landing/Hero";
 import WhatWeDo from "@/components/landing/WhatWeDo";
 import AboutBepel from "@/components/landing/AboutBepel";
-import Services from "@/components/landing/Services";
+import FeaturedWebsites from "@/components/landing/FeaturedWebsites";
 import Footer from "@/components/landing/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-canvas-white selection:bg-deep-graphite selection:text-canvas-white">
+    <div className="min-h-screen bg-canvas-white selection:bg-deep-graphite selection:text-canvas-white flex flex-col">
       <LoadingScreen />
       <Navbar />
-      <Hero />
-      <WhatWeDo />
-      <AboutBepel />
-      <Services />
+      <main id="main-content" className="flex-1">
+        <Hero />
+        <WhatWeDo />
+        <AboutBepel />
+        <FeaturedWebsites />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

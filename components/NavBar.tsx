@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
@@ -10,6 +10,8 @@ import LetterSwapForward from "./fancy/text/letter-swap-forward-anim";
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrollPercent, setScrollPercent] = useState(0);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll();
     const navLinks = [
         { label: "Services", href: "/services"         },
@@ -23,12 +25,36 @@ export default function Navbar() {
     });
 
     useEffect(() => {
-        const handleEsc = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setIsOpen(false);
+        if (!isOpen) return;
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setIsOpen(false);
+                toggleRef.current?.focus();
+                return;
+            }
+            if (e.key === "Tab" && containerRef.current) {
+                const focusables = Array.from(
+                    containerRef.current.querySelectorAll<HTMLElement>(
+                        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    )
+                );
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         };
-        window.addEventListener("keydown", handleEsc);
-        return () => window.removeEventListener("keydown", handleEsc);
-    }, []);
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isOpen]);
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-[100] px-3 py-3 md:px-8 md:py-6 flex items-start justify-between pointer-events-none">
@@ -50,11 +76,12 @@ export default function Navbar() {
             {/* Center/Right: Action Pill & Expandable Menu */}
             <div className="relative md:absolute md:left-1/2 md:-translate-x-1/2 pointer-events-auto">
                 <div
+                    ref={containerRef}
                     className={`
-                        relative transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] overflow-hidden
+                        relative transition-[width,height,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]
                         ${isOpen
-                            ? "w-[256px] h-[540px] rounded-[32px] bg-[#D6D6D6] shadow-2xl py-4 px-1 flex flex-col"
-                            : "w-[188px] md:w-[240px] h-[40px] md:h-[48px] rounded-[20px] md:rounded-[24px] bg-black shadow-lg p-1"
+                            ? "w-[256px] h-[540px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-[32px] bg-surface-drawer shadow-2xl py-4 px-1 flex flex-col"
+                            : "w-[188px] md:w-[240px] h-[40px] md:h-[48px] overflow-hidden rounded-[20px] md:rounded-[24px] bg-black shadow-lg p-1"
                         }
                     `}
                 >
@@ -67,6 +94,11 @@ export default function Navbar() {
                     >
                         {/* Menu/Close Toggle */}
                         <button
+                            ref={toggleRef}
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls="nav-menu-drawer"
+                            aria-label={isOpen ? "Close menu" : "Open menu"}
                             onClick={() => setIsOpen(!isOpen)}
                             className="flex items-center hover:cursor-pointer gap-1 md:gap-2 px-1.5 md:px-3 py-1 rounded-full hover:bg-white/10 transition-colors group"
                         >
@@ -94,14 +126,15 @@ export default function Navbar() {
 
                         {/* Scroll % */}
                         <div className="flex items-center gap-1.5 md:gap-4 px-1 md:px-2">
-                            <div className="bg-[#333333] px-1.5 md:px-3 py-0.5 md:py-1 rounded-full min-w-[34px] md:min-w-[46px] flex justify-center items-center">
-                                <span className="text-white text-[9px] md:text-[11px] font-bold tracking-wide">{scrollPercent}%</span>
+                            <div className="bg-surface-pill px-1.5 md:px-3 py-0.5 md:py-1 rounded-full min-w-[34px] md:min-w-[46px] flex justify-center items-center">
+                                <span className="text-white text-[9px] md:text-[11px] font-bold tracking-wide tabular-nums">{scrollPercent}%</span>
                             </div>
                         </div>
                     </div>
 
                     {/* Expanded Content */}
                     <div
+                        id="nav-menu-drawer"
                         className={`
                             mt-8 transition-opacity duration-300 px-4 flex-1 flex flex-col pb-4
                             ${isOpen ? "opacity-100 delay-200" : "opacity-0 pointer-events-none hidden"}
@@ -129,13 +162,13 @@ export default function Navbar() {
 
                         {/* Legal */}
                         <div className="space-y-2">
-                            <p className="text-[10px] text-black/70 uppercase tracking-widest">Other</p>
+                            <p className="text-[10px] text-black/75 uppercase tracking-widest">Other</p>
                             <ul className="space-y-1">
                                 {["Privacy Policy", "Terms of Service", "Cookie Policy"].map((item) => (
                                     <li key={item}>
-                                        <Link href="#" className="text-xs font-medium text-black inline-block">
-                                            <LetterSwapForward label={item} staggerDuration={0.01} />
-                                        </Link>
+                                        <span className="text-xs font-medium text-black/75 inline-block">
+                                            {item}
+                                        </span>
                                     </li>
                                 ))}
                             </ul>
@@ -143,10 +176,10 @@ export default function Navbar() {
 
                         {/* Social */}
                         <div className="mt-auto space-y-1">
-                            <p className="text-[10px] text-black/70 uppercase tracking-widest">Social media</p>
-                            <Link href="#" className="text-xs font-medium text-black inline-block">
-                                <LetterSwapForward label="Instagram" staggerDuration={0.01} />
-                            </Link>
+                            <p className="text-[10px] text-black/75 uppercase tracking-widest">Social media</p>
+                            <span className="text-xs font-medium text-black/75 inline-block">
+                                Instagram (Coming soon)
+                            </span>
                         </div>
                     </div>
                 </div>

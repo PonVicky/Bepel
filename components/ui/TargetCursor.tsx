@@ -47,6 +47,7 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
 
     useEffect(() => {
         if (isMobile || !cursorRef.current) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const container = document.querySelector(containerSelector) as HTMLElement | null;
         if (!container) return;

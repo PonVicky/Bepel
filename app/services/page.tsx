@@ -23,7 +23,7 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-28 md:pt-40 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto">
+      <main id="main-content" className="flex-1 pt-28 md:pt-40 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto">
         {/* Header */}
         <motion.div
           initial="hidden"
@@ -44,7 +44,7 @@ export default function ServicesPage() {
         </motion.div>
 
         {/* Core Services Cards */}
-        <ServicesCards className="mb-24 md:mb-32" />
+        <ServicesCards className="mb-24 md:mb-32" headingTag="h2" />
 
         {/* Websites Created Under Bepel */}
         <motion.div
@@ -69,12 +69,12 @@ export default function ServicesPage() {
                 key={site.name}
                 className="rounded-2xl border border-deep-graphite/10 bg-white p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs"
               >
-                <div className="lg:col-span-6 flex flex-col items-start">
+                <div className={`${site.image ? "lg:col-span-6" : "lg:col-span-12"} flex flex-col items-start min-w-0`}>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="px-2.5 py-0.5 rounded-full bg-deep-graphite/5 text-[11px] font-mono font-bold text-deep-graphite/60">
+                    <span className="px-2.5 py-0.5 rounded-full bg-deep-graphite/5 text-[11px] font-mono font-bold text-deep-graphite/70">
                       {site.number}
                     </span>
-                    <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/45">
+                    <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/60">
                       {site.category}
                     </span>
                   </div>
@@ -89,15 +89,16 @@ export default function ServicesPage() {
                     href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Visit ${site.name} (opens in a new tab)`}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
                   >
-                    Visit Site <span>↗</span>
+                    Visit Site <span aria-hidden="true">↗</span>
                   </a>
                 </div>
 
                 {site.image && (
                   <div className="lg:col-span-6">
-                    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#f4f6fb]">
+                    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-media outline-1 -outline-offset-1 outline-black/10">
                       <Image
                         src={site.image}
                         alt={site.name}

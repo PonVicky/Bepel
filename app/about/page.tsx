@@ -80,7 +80,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
       <Navbar />
 
-      <main className="flex-grow pt-24 md:pt-30">
+      <main id="main-content" className="flex-grow pt-24 md:pt-30">
 
         {/* ══════════════════════════════════════════════════════════════════
             1 — HERO
@@ -142,7 +142,7 @@ export default function AboutPage() {
               variants={slideLeft}
               className="md:col-span-4"
             >
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
+              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/60 mb-6">
                 WHY IT EXISTS
               </p>
               <h2 className="text-[28px] md:text-[34px] font-aftenscreen font-bold leading-[1.05] tracking-tight text-deep-graphite">
@@ -190,7 +190,7 @@ export default function AboutPage() {
             variants={slideUp}
             className="mb-14 md:mb-16"
           >
-            <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-4">
+            <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/60 mb-4">
               HOW WE WORK
             </p>
             <p className="text-[16px] md:text-[18px] text-deep-graphite/60 leading-relaxed max-w-xl">
@@ -217,13 +217,13 @@ export default function AboutPage() {
                   i > 0 ? "sm:border-l sm:border-l-deep-graphite/10 sm:pl-7" : "sm:pr-7",
                 ].join(" ")}
               >
-                <span className="text-[11px] font-mono tabular-nums text-deep-graphite/25">
+                <span className="text-[11px] font-mono tabular-nums text-deep-graphite/60">
                   {step.n}
                 </span>
                 <h3 className="text-[22px] md:text-[26px] font-aftenscreen font-bold tracking-tight text-deep-graphite leading-none">
                   {step.label}
                 </h3>
-                <p className="text-[13px] md:text-[14px] text-deep-graphite/50 leading-relaxed">
+                <p className="text-[13px] md:text-[14px] text-deep-graphite/65 leading-relaxed">
                   {step.desc}
                 </p>
               </motion.div>
@@ -248,13 +248,13 @@ export default function AboutPage() {
               variants={slideLeft}
               className="md:col-span-4 md:sticky md:top-32"
             >
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
+              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/60 mb-6">
                 WHAT WE OFFER
               </p>
               <h2 className="text-[28px] md:text-[34px] font-aftenscreen font-bold leading-[1.05] tracking-tight text-deep-graphite mb-5">
                 Three core pillars.<br />One high bar.
               </h2>
-              <p className="text-[14px] md:text-[15px] text-deep-graphite/55 leading-relaxed">
+              <p className="text-[14px] md:text-[15px] text-deep-graphite/65 leading-relaxed">
                 Bepel focuses on web &amp; app development, e-commerce, and SEO — engineered
                 together so your site looks sharp, converts well, and gets found.
               </p>
@@ -279,7 +279,7 @@ export default function AboutPage() {
                 >
                   <motion.span
                     className="text-[11px] font-mono tabular-nums text-deep-graphite shrink-0"
-                    variants={{ rest: { opacity: 0.2 }, hover: { opacity: 1 } }}
+                    variants={{ rest: { opacity: 0.6 }, hover: { opacity: 1 } }}
                     transition={{ duration: 0.2 }}
                   >
                     {item.n}
@@ -293,7 +293,7 @@ export default function AboutPage() {
                     {item.label}
                   </motion.h3>
 
-                  <p className="text-[14px] md:text-[15px] text-deep-graphite/50 leading-relaxed sm:pt-0.5">
+                  <p className="text-[14px] md:text-[15px] text-deep-graphite/65 leading-relaxed sm:pt-0.5">
                     {item.desc}
                   </p>
                 </motion.div>
@@ -320,7 +320,7 @@ export default function AboutPage() {
               variants={slideLeft}
               className="lg:col-span-5"
             >
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
+              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/60 mb-6">
                 SELECTED WORK
               </p>
               <h2 className="text-[40px] sm:text-[48px] md:text-[56px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite mb-6">
@@ -366,7 +366,7 @@ export default function AboutPage() {
                     </Link>
                   </div>
 
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/30 shrink-0">
+                  <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/60 shrink-0">
                     {study.category}
                   </span>
                 </motion.div>
@@ -374,7 +374,7 @@ export default function AboutPage() {
 
               <motion.p
                 variants={childFade}
-                className="mt-6 text-[12px] font-mono text-deep-graphite/30 tracking-wide"
+                className="mt-6 text-[12px] font-mono text-deep-graphite/60 tracking-wide"
               >
                 Available for custom web, e-commerce, and SEO engagements.
               </motion.p>
@@ -396,14 +396,14 @@ export default function AboutPage() {
           >
             {/* Left: label + description */}
             <div className="flex flex-col gap-5">
-              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-canvas-white/35">
+              <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-canvas-white/60">
                 LOOKING AHEAD
               </p>
-              <p className="text-[15px] md:text-[16px] text-canvas-white/55 leading-relaxed">
+              <p className="text-[15px] md:text-[16px] text-canvas-white/70 leading-relaxed">
                 The goal is simple. Build fast, reliable web applications and
                 e-commerce stores that help clients win online.
               </p>
-              <p className="text-[15px] md:text-[16px] text-canvas-white/55 leading-relaxed">
+              <p className="text-[15px] md:text-[16px] text-canvas-white/70 leading-relaxed">
                 Every launch pairs clean Next.js engineering with technical SEO so
                 your digital presence compounds over time.
               </p>

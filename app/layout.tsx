@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -87,6 +88,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-deep-graphite focus:text-canvas-white focus:px-4 focus:py-2 focus:rounded-full focus:text-xs focus:font-mono focus:font-bold focus:uppercase focus:tracking-widest"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -115,7 +122,7 @@ export default function RootLayout({
           }}
         />
 
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

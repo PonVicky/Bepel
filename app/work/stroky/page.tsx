@@ -43,7 +43,7 @@ export default function StrokyCaseStudyPage() {
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="flex-grow pt-24 md:pt-30 flex flex-col overflow-hidden">
+      <main id="main-content" className="flex-grow pt-24 md:pt-30 flex flex-col overflow-hidden">
 
         {/* 1. HERO SECTION */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-12 md:py-16">
@@ -72,13 +72,13 @@ export default function StrokyCaseStudyPage() {
                   href="https://stroky.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-black text-white px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-black/85 transition-all text-center border border-black shadow-sm flex-1 sm:flex-none"
+                  className="bg-black text-white px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-black/85 transition-colors text-center border border-black shadow-sm flex-1 sm:flex-none"
                 >
                   VISIT LIVE SITE
                 </Link>
                 <Link
                   href="/contact"
-                  className="border border-deep-graphite/20 bg-white text-deep-graphite px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-canvas-white transition-all text-center flex-1 sm:flex-none shadow-sm"
+                  className="border border-deep-graphite/20 bg-white text-deep-graphite px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-canvas-white transition-colors text-center flex-1 sm:flex-none shadow-sm"
                 >
                   BUILD SIMILAR
                 </Link>
@@ -326,7 +326,7 @@ export default function StrokyCaseStudyPage() {
               {["Next.js", "TypeScript", "TailwindCSS", "Vercel"].map((tech) => (
                 <span
                   key={tech}
-                  className="text-[20px] md:text-[28px] font-medium tracking-tight pb-2 border-b border-white/20 hover:border-white transition-colors duration-300 select-none"
+                  className="text-[20px] md:text-[28px] font-medium tracking-tight pb-2 border-b border-white/20 hover:border-white transition-colors duration-300"
                 >
                   {tech}
                 </span>

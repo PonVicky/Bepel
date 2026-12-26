@@ -25,7 +25,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Mindfulness App · iOS & Android",
     status: "LIVE",
     href: "/products/manifestdaily",
-    image: "/images/websites/manifestdaily-web.png",
+    image: "/images/websites/manifestdaily-web.webp",
     imageFit: "cover",
     liveUrl: "https://manifestdaily.bepel.in/",
     appStoreUrl: "https://apps.apple.com/in/app/manifestdaily-affirmations/id6780954528",

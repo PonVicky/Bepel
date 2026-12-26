@@ -3,30 +3,30 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Bepel is an independent product studio — not an agency, not a freelance portfolio. Learn why it was built and how we approach building software products.",
+    "Bepel is an independent digital service studio specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
   alternates: {
     canonical: "https://bepel.in/about",
   },
   openGraph: {
     type: "website",
     url: "https://bepel.in/about",
-    title: "About Bepel — Independent Product Studio",
+    title: "About Bepel — Web, E-commerce & SEO Team",
     description:
-      "Bepel is an independent product studio — not an agency, not a freelance portfolio. Learn why it was built and how we approach building software products.",
+      "Bepel is a collaborative digital team specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "About Bepel — Independent Product Studio",
+        alt: "About Bepel — Web, E-commerce & SEO Team",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Bepel — Independent Product Studio",
+    title: "About Bepel — Web, E-commerce & SEO Team",
     description:
-      "Bepel is an independent product studio — not an agency, not a freelance portfolio. Learn why it was built and how we approach building software products.",
+      "Bepel is a collaborative digital team specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
     images: ["/og.png"],
   },
 };
@@ -46,7 +46,7 @@ export default function AboutLayout({
             "@type": "AboutPage",
             name: "About Bepel",
             description:
-              "Bepel is an independent product studio building useful software, AI tools, and digital products.",
+              "Bepel is a collaborative digital team offering custom web & app development, e-commerce storefronts, and technical SEO.",
             url: "https://bepel.in/about",
             isPartOf: {
               "@type": "WebSite",

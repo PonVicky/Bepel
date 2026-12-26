@@ -23,10 +23,10 @@ function isRateLimited(ip: string): boolean {
 }
 
 const VALID_SUBJECTS = [
-  "General",
-  "Product Feedback",
-  "Collaboration",
-  "Press & Media",
+  "Web & App Development",
+  "E-commerce",
+  "SEO & Growth",
+  "General Inquiry",
 ];
 
 export async function POST(req: NextRequest) {

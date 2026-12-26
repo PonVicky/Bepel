@@ -29,7 +29,7 @@ export default function WhatWeDo() {
             <path d="M16 12A4 4 0 1 1 8 12A4 4 0 0 1 16 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="text-[12px] font-semibold tracking-widest uppercase text-deep-graphite">
-            WHAT WE BUILD
+            OUR SERVICES
           </span>
         </div>
         {/* Static Heading for Mobile & Tablet (No animation, optimized performance) */}
@@ -67,28 +67,28 @@ export default function WhatWeDo() {
 
           {[
             {
-              label: "01 / PRODUCT STUDIO",
-              title: "Building Software\nThat Solves Problems",
-              desc: "We turn ideas into real products — from AI tools and SaaS platforms to developer utilities.",
-              tags: ["SaaS", "AI", "Products"],
+              label: "01 / WEB & APP DEVELOPMENT",
+              title: "Custom Web &\nApp Engineering",
+              desc: "We build fast, scalable websites and web applications with Next.js and React tailored to your business.",
+              tags: ["Next.js", "React", "Web Apps"],
             },
             {
-              label: "02 / WHAT WE BUILD",
-              title: "Web\nApplications",
-              desc: "Modern web applications designed for speed, usability, and scale.",
-              tags: ["React", "Next.js", "Web Apps"],
+              label: "02 / E-COMMERCE",
+              title: "Stores Built\nTo Convert",
+              desc: "Modern e-commerce storefronts engineered for speed, seamless checkout, and higher conversion.",
+              tags: ["Storefronts", "Checkout", "Scale"],
             },
             {
-              label: "03 / BUILDING IN PUBLIC",
-              title: "Ship.\nLearn.\nImprove.",
-              desc: "We launch quickly, gather feedback, and continuously improve every product.",
-              tags: ["Launch", "Feedback", "Growth"],
+              label: "03 / SEO & GROWTH",
+              title: "Rank Higher.\nGrow Faster.",
+              desc: "Technical SEO, Core Web Vitals optimization, and clean site architecture that bring lasting organic traffic.",
+              tags: ["Technical SEO", "Speed", "Organic"],
             },
             {
-              label: "04 / THE BEPEL ECOSYSTEM",
-              title: "One Brand.\nMany Products.",
-              desc: "Every tool we create lives under the Bepel ecosystem — a growing collection of useful software.",
-              tags: ["Vision", "Products", "Scale"],
+              label: "04 / END-TO-END DELIVERY",
+              title: "One Partner.\nFull Execution.",
+              desc: "From planning and design to launch and continuous optimization — we deliver digital services end to end.",
+              tags: ["Strategy", "Delivery", "Support"],
             },
           ].map((card) => (
             <div
@@ -128,7 +128,7 @@ export default function WhatWeDo() {
       ══════════════════════════════════════ */}
       <div className="hidden md:grid md:grid-cols-5 gap-6 md:gap-8">
 
-        {/* Card 1: Build Products (Col-span 3) */}
+        {/* Card 1: Custom Web & App Development (Col-span 3) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ export default function WhatWeDo() {
             <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent z-10 w-1/3"></div>
             <Image
               src="/images/WhatWeDo/buildProducts.png"
-              alt="Build Products"
+              alt="Custom Web and App Development"
               fill
               draggable={false}
               sizes="(max-width: 768px) 60vw, (max-width: 1024px) 50vw, 40vw"
@@ -150,24 +150,24 @@ export default function WhatWeDo() {
 
           <div className="relative z-20 w-full sm:w-[70%] md:w-[60%] lg:w-[50%] flex flex-col items-start gap-4 h-full">
             <div className="text-[12px] font-mono font-medium tracking-widest uppercase text-deep-graphite/60 mb-2">
-              01 / PRODUCT STUDIO
+              01 / WEB &amp; APP DEVELOPMENT
             </div>
             <h3 className="text-[40px] cursor-target md:text-[48px] font-semibold leading-tight text-deep-graphite tracking-tight">
-              Building Software That Solves Problems
+              Custom Web &amp; App Engineering
             </h3>
             <p className="text-[16px] md:text-[18px] leading-relaxed text-deep-graphite/70 mb-12">
-              We turn ideas into real products — from AI tools and SaaS platforms to developer utilities and experiments.
+              We design and engineer fast, scalable websites and custom web applications with Next.js and React tailored to your business goals.
             </p>
 
             <div className="mt-auto flex flex-wrap gap-3">
-              <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">SaaS</span>
-              <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">AI</span>
-              <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Products</span>
+              <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Next.js</span>
+              <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">React</span>
+              <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Web Apps</span>
             </div>
           </div>
         </motion.div>
 
-        {/* Card 2: Web Applications (Col-span 2) */}
+        {/* Card 2: E-commerce (Col-span 2) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -177,20 +177,20 @@ export default function WhatWeDo() {
         >
           <div className="flex flex-col items-start gap-4 mb-10 z-20 relative">
             <div className="text-[12px] font-mono font-medium tracking-widest uppercase text-deep-graphite/60 mb-2">
-              02 / WHAT WE BUILD
+              02 / E-COMMERCE
             </div>
             <h3 className="text-[32px] cursor-target md:text-[36px] font-semibold leading-tight text-deep-graphite tracking-tight">
-              Web Applications
+              Stores Built To Convert
             </h3>
             <p className="text-[16px] md:text-[17px] leading-relaxed text-deep-graphite/70">
-              Modern web applications designed for speed, usability, and scale.
+              High-converting online storefronts designed for speed, smooth checkout, and mobile-first shopping.
             </p>
           </div>
 
           <div className="relative w-full flex-grow flex items-center justify-center min-h-[200px] mb-8 z-10">
             <Image
               src="/images/WhatWeDo/webApplications.png"
-              alt="Web Applications Dashboard"
+              alt="E-commerce Storefront Dashboard"
               fill
               draggable={false}
               sizes="(max-width: 768px) 100vw, 40vw"
@@ -199,14 +199,14 @@ export default function WhatWeDo() {
           </div>
 
           <div className="mt-auto flex flex-wrap gap-3 z-20 relative">
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">React</span>
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Next.js</span>
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Web Apps</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Storefronts</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Checkout</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Scale</span>
           </div>
 
         </motion.div>
 
-        {/* Card 3: Ship Fast (Col-span 2) */}
+        {/* Card 3: SEO & Performance (Col-span 2) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -216,20 +216,20 @@ export default function WhatWeDo() {
         >
           <div className="flex flex-col items-start gap-4 mb-10 z-20 relative">
             <div className="text-[12px] font-mono font-medium tracking-widest uppercase text-deep-graphite/60 mb-2">
-              03 / BUILDING IN PUBLIC
+              03 / SEO &amp; GROWTH
             </div>
             <h3 className="text-[32px] cursor-target md:text-[36px] font-semibold leading-tight text-deep-graphite tracking-tight">
-              Ship. Learn. Improve.
+              Rank Higher. Grow Faster.
             </h3>
             <p className="text-[16px] md:text-[17px] leading-relaxed text-deep-graphite/70">
-              We launch quickly, gather feedback, and continuously improve every product.
+              Technical SEO, Core Web Vitals optimization, and structured data that bring qualified organic traffic.
             </p>
           </div>
 
           <div className="relative w-full flex-grow flex items-center justify-center min-h-[180px] mb-8 z-10">
             <Image
               src="/images/WhatWeDo/shipFast.png"
-              alt="Ship Fast Dashboard"
+              alt="SEO and Performance Analytics"
               fill
               draggable={false}
               sizes="(max-width: 768px) 100vw, 40vw"
@@ -238,13 +238,13 @@ export default function WhatWeDo() {
           </div>
 
           <div className="mt-auto flex flex-wrap gap-3 z-20 relative">
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Launch</span>
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Feedback</span>
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Growth</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Technical SEO</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Speed</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Organic</span>
           </div>
         </motion.div>
 
-        {/* Card 4: Growing Bepel (Col-span 3) */}
+        {/* Card 4: End-to-End Delivery (Col-span 3) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -265,20 +265,20 @@ export default function WhatWeDo() {
             </div>
 
             <div className="text-[12px] font-mono font-medium tracking-widest uppercase text-deep-graphite/60 mb-2">
-              04 / THE BEPEL ECOSYSTEM
+              04 / END-TO-END DELIVERY
             </div>
             <h3 className="text-[32px] cursor-target md:text-[36px] font-semibold leading-tight text-deep-graphite tracking-tight">
-              One Brand. Many Products.
+              One Partner. Full Execution.
             </h3>
             <p className="text-[16px] md:text-[17px] leading-relaxed text-deep-graphite/70 mb-6">
-              Every tool we create lives under the Bepel ecosystem — a growing collection of useful software.
+              From strategy and interface design to launch and ongoing SEO optimization — we handle the full stack for your brand.
             </p>
           </div>
 
           <div className="relative w-full flex-grow min-h-[220px] mt-4 z-10 overflow-hidden">
             <Image
               src="/images/WhatWeDo/growingBepel.png"
-              alt="Growing Bepel Abstract"
+              alt="Bepel Service Delivery"
               fill
               draggable={false}
               sizes="(max-width: 768px) 100vw, 60vw"
@@ -288,9 +288,9 @@ export default function WhatWeDo() {
 
           {/* Tags absolute on bottom left */}
           <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 flex flex-wrap gap-3 z-20">
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Vision</span>
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Products</span>
-            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Scale</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Strategy</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Delivery</span>
+            <span className="px-3 cursor-target py-1 rounded-xl border border-deep-graphite/15 text-[13px] font-medium text-deep-graphite bg-white/80 backdrop-blur-sm">Support</span>
           </div>
         </motion.div>
 

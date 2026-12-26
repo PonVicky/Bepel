@@ -37,32 +37,30 @@ const childFade = {
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const PROCESS = [
-  { n: "01", label: "Idea", desc: "Start with a real problem worth solving." },
-  { n: "02", label: "Build", desc: "Move fast. Ship a working version early." },
-  { n: "03", label: "Launch", desc: "Put it in front of real people." },
-  { n: "04", label: "Learn", desc: "Watch how it gets used. Listen." },
-  { n: "05", label: "Improve", desc: "Keep making it better. Indefinitely." },
+  { n: "01", label: "Discover", desc: "Understand your business goals, users, and growth bottlenecks." },
+  { n: "02", label: "Architect", desc: "Plan clean UX, scalable Next.js architecture, and SEO structure." },
+  { n: "03", label: "Build", desc: "Develop fast, responsive web apps and e-commerce storefronts." },
+  { n: "04", label: "Launch", desc: "Deploy with Core Web Vitals tuning, analytics, and indexing." },
+  { n: "05", label: "Grow", desc: "Continuously optimize conversion, speed, and organic search." },
 ];
 
 const CATEGORIES = [
-  { n: "01", label: "SaaS Products", desc: "Software with recurring value, designed to last." },
-  { n: "02", label: "AI Tools", desc: "Practical applications of AI for everyday problems." },
-  { n: "03", label: "Web Applications", desc: "Fast, focused apps built for real workflows." },
-  { n: "04", label: "Developer Utilities", desc: "Tools that remove friction from the build process." },
-  { n: "05", label: "Experiments", desc: "Smaller ideas worth exploring and shipping." },
+  { n: "01", label: "Web & App Development", desc: "Custom websites and applications engineered with Next.js and React." },
+  { n: "02", label: "E-commerce Storefronts", desc: "High-converting online stores built for fast browsing and smooth checkout." },
+  { n: "03", label: "Technical SEO", desc: "Search architecture, structured data, and Core Web Vitals optimization." },
+  { n: "04", label: "Performance & Speed", desc: "Lean frontend engineering that loads fast and keeps bounce rates low." },
+  { n: "05", label: "Ongoing Support", desc: "Continuous iteration, feature upgrades, and growth tuning post-launch." },
 ];
 
-const PRODUCTS = [
-  { name: "Stroky", status: "LIVE", category: "Typing Platform", href: "/products/stroky" },
-  { name: "AI Resume Builder", status: "SOON", category: "AI Tool", href: null },
-  { name: "Invoice Generator", status: "SOON", category: "Utility", href: null },
+const CASE_STUDIES = [
+  { name: "Stroky", status: "CASE STUDY", category: "Web App · Next.js", href: "/work/stroky" },
 ];
 
 const PRINCIPLES = [
-  "Build useful things.",
-  "Launch them.",
-  "Improve them.",
-  "Repeat.",
+  "Understand the goal.",
+  "Build it right.",
+  "Optimize for growth.",
+  "Deliver results.",
 ];
 
 // ─── Divider ──────────────────────────────────────────────────────────────────
@@ -112,8 +110,8 @@ export default function AboutPage() {
             transition={{ duration: 0.75, ease, delay: 0.06 }}
             className="text-[38px] sm:text-[52px] md:text-[68px] lg:text-[84px] xl:text-[96px] font-aftenscreen font-black leading-[0.92] tracking-tighter text-deep-graphite max-w-5xl"
           >
-            Building Useful Software,<br />
-            One Product at a Time.
+            Building Digital Experiences,<br />
+            Built for Your Business.
           </motion.h1>
 
           <motion.p
@@ -122,8 +120,8 @@ export default function AboutPage() {
             transition={{ duration: 0.6, ease, delay: 0.16 }}
             className="mt-8 md:mt-10 text-[16px] md:text-[18px] text-deep-graphite/60 leading-relaxed max-w-2xl"
           >
-            Bepel is an independent product studio focused on building software products,
-            AI tools, and digital experiences that solve real-world problems.
+            Bepel is a collaborative digital team focused on custom web &amp; app
+            development (Next.js / React), e-commerce storefronts, and technical SEO.
           </motion.p>
 
         </section>
@@ -148,7 +146,7 @@ export default function AboutPage() {
                 WHY IT EXISTS
               </p>
               <h2 className="text-[28px] md:text-[34px] font-aftenscreen font-bold leading-[1.05] tracking-tight text-deep-graphite">
-                Great software doesn&rsquo;t require a large team.
+                Great digital work doesn&rsquo;t need bloated agency layers.
               </h2>
             </motion.div>
 
@@ -161,17 +159,17 @@ export default function AboutPage() {
               className="md:col-span-8 flex flex-col gap-6"
             >
               <p className="text-[17px] md:text-[18px] text-deep-graphite font-medium leading-relaxed">
-                The best products often start with a single person, a clear problem, and enough
-                discipline to keep improving.
+                The best client outcomes come from direct collaboration, clean engineering,
+                and a clear focus on measurable growth.
               </p>
               <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
-                Useful products can start with a simple idea, evolve through real feedback, and grow
-                into something meaningful over time. Large teams, big budgets, and complex processes
-                are not prerequisites for great software.
+                Whether you need a custom Next.js web application, a fast e-commerce
+                storefront, or stronger organic rankings through technical SEO, you work
+                directly with the builder executing your project.
               </p>
               <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
-                That belief is what drives Bepel. Build things that are genuinely useful.
-                Keep them simple. Improve them continuously.
+                That belief is what drives Bepel. Build fast, maintainable web experiences.
+                Keep them simple. Optimize them for real business results.
               </p>
             </motion.div>
 
@@ -193,10 +191,10 @@ export default function AboutPage() {
             className="mb-14 md:mb-16"
           >
             <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-4">
-              HOW WE BUILD
+              HOW WE WORK
             </p>
             <p className="text-[16px] md:text-[18px] text-deep-graphite/60 leading-relaxed max-w-xl">
-              Each product is launched early, improved continuously, and shaped by real usage.
+              Every project moves from clear discovery to fast launch and ongoing optimization.
             </p>
           </motion.div>
 
@@ -251,14 +249,14 @@ export default function AboutPage() {
               className="md:col-span-4 md:sticky md:top-32"
             >
               <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
-                WHAT WE BUILD
+                WHAT WE OFFER
               </p>
               <h2 className="text-[28px] md:text-[34px] font-aftenscreen font-bold leading-[1.05] tracking-tight text-deep-graphite mb-5">
-                Different ideas.<br />Same focus.
+                Three core pillars.<br />One high bar.
               </h2>
               <p className="text-[14px] md:text-[15px] text-deep-graphite/55 leading-relaxed">
-                Bepel explores different product categories, but every idea is tested against
-                the same two questions: is it useful, and is it simple?
+                Bepel focuses on web &amp; app development, e-commerce, and SEO — engineered
+                together so your site looks sharp, converts well, and gets found.
               </p>
             </motion.div>
 
@@ -270,7 +268,7 @@ export default function AboutPage() {
               variants={stagger}
               className="md:col-span-8"
             >
-              {CATEGORIES.map((item, i) => (
+              {CATEGORIES.map((item) => (
                 <motion.div
                   key={item.n}
                   variants={childFade}
@@ -309,7 +307,7 @@ export default function AboutPage() {
         <Divider />
 
         {/* ══════════════════════════════════════════════════════════════════
-            5 — THE ECOSYSTEM
+            5 — SELECTED WORK
         ══════════════════════════════════════════════════════════════════ */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-20 md:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
@@ -323,25 +321,24 @@ export default function AboutPage() {
               className="lg:col-span-5"
             >
               <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/40 mb-6">
-                THE ECOSYSTEM
+                SELECTED WORK
               </p>
               <h2 className="text-[40px] sm:text-[48px] md:text-[56px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite mb-6">
-                One Brand.<br />Many Products.
+                Craft Shown<br />In Practice.
               </h2>
               <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
-                Every product built under Bepel shares the same foundation — useful,
-                minimal, and built to improve over time. They operate independently
-                but grow together.
+                Every build we deliver is held to the same standard of speed,
+                clarity, and technical polish — exemplified by our case studies.
               </p>
               <Link
-                href="/"
+                href="/#services-section"
                 className="inline-flex items-center gap-2 mt-8 pb-0.5 border-b border-deep-graphite/25 text-[13px] font-mono font-bold tracking-wider uppercase text-deep-graphite hover:border-deep-graphite transition-colors duration-200"
               >
-                View all products <span>→</span>
+                Explore our services <span>→</span>
               </Link>
             </motion.div>
 
-            {/* Right — products */}
+            {/* Right — case studies */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -349,39 +346,28 @@ export default function AboutPage() {
               variants={stagger}
               className="lg:col-span-7"
             >
-              {PRODUCTS.map((product, i) => (
+              {CASE_STUDIES.map((study, i) => (
                 <motion.div
-                  key={product.name}
+                  key={study.name}
                   variants={childFade}
-                  className={`flex items-center justify-between gap-6 py-6 border-t border-deep-graphite/10 ${i === PRODUCTS.length - 1 ? "border-b" : ""
+                  className={`flex items-center justify-between gap-6 py-6 border-t border-deep-graphite/10 ${i === CASE_STUDIES.length - 1 ? "border-b" : ""
                     }`}
                 >
                   <div className="flex items-center gap-5">
-                    <span
-                      className={`text-[10px] font-mono font-bold tracking-widest leading-none px-2 py-0.5 shrink-0 ${product.status === "LIVE"
-                          ? "bg-red-600 text-white"
-                          : "bg-deep-graphite/8 text-deep-graphite/45"
-                        }`}
-                    >
-                      {product.status}
+                    <span className="text-[10px] font-mono font-bold tracking-widest leading-none px-2 py-0.5 shrink-0 bg-deep-graphite text-white">
+                      {study.status}
                     </span>
 
-                    {product.href ? (
-                      <Link
-                        href={product.href}
-                        className="text-[19px] md:text-[21px] font-aftenscreen font-bold tracking-tight text-deep-graphite hover:text-deep-graphite/60 transition-colors duration-200"
-                      >
-                        {product.name}
-                      </Link>
-                    ) : (
-                      <span className="text-[19px] md:text-[21px] font-aftenscreen font-bold tracking-tight text-deep-graphite/40">
-                        {product.name}
-                      </span>
-                    )}
+                    <Link
+                      href={study.href}
+                      className="text-[19px] md:text-[21px] font-aftenscreen font-bold tracking-tight text-deep-graphite hover:text-deep-graphite/60 transition-colors duration-200"
+                    >
+                      {study.name}
+                    </Link>
                   </div>
 
                   <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/30 shrink-0">
-                    {product.category}
+                    {study.category}
                   </span>
                 </motion.div>
               ))}
@@ -390,7 +376,7 @@ export default function AboutPage() {
                 variants={childFade}
                 className="mt-6 text-[12px] font-mono text-deep-graphite/30 tracking-wide"
               >
-                More products and experiments in the pipeline.
+                Available for custom web, e-commerce, and SEO engagements.
               </motion.p>
             </motion.div>
 
@@ -414,12 +400,12 @@ export default function AboutPage() {
                 LOOKING AHEAD
               </p>
               <p className="text-[15px] md:text-[16px] text-canvas-white/55 leading-relaxed">
-                The plan is simple. Keep building useful software. Every product launched
-                teaches something that makes the next one better.
+                The goal is simple. Build fast, reliable web applications and
+                e-commerce stores that help clients win online.
               </p>
               <p className="text-[15px] md:text-[16px] text-canvas-white/55 leading-relaxed">
-                The ecosystem grows with every launch, every iteration, and every piece
-                of feedback that shapes what comes next.
+                Every launch pairs clean Next.js engineering with technical SEO so
+                your digital presence compounds over time.
               </p>
             </div>
 

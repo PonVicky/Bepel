@@ -17,24 +17,24 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bepel.in"),
 
   title: {
-    default: "Bepel — Independent Product Studio",
+    default: "Bepel — Web Development, E-commerce & SEO Studio",
     template: "%s | Bepel",
   },
 
   description:
-    "Bepel is an independent product studio. We build useful software, AI tools, and digital products for real-world problems.",
+    "Bepel is an independent digital service studio specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
 
   keywords: [
     "Bepel",
     "bepel.in",
-    "independent product studio",
-    "SaaS",
-    "AI tools",
-    "software products",
-    "web applications",
+    "web development studio",
+    "Next.js development",
+    "React web apps",
+    "e-commerce development",
+    "technical SEO",
+    "SEO services",
+    "custom web applications",
     "Stroky",
-    "product studio",
-    "build in public",
   ],
 
   alternates: {
@@ -45,24 +45,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://bepel.in",
     siteName: "Bepel",
-    title: "Bepel — Independent Product Studio",
+    title: "Bepel — Web Development, E-commerce & SEO Studio",
     description:
-      "We build useful software, AI tools, and digital products for real-world problems.",
+      "We build custom web & mobile apps, high-converting e-commerce stores, and technical SEO strategies for growing businesses.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Bepel — Independent Product Studio",
+        alt: "Bepel — Web Development, E-commerce & SEO Studio",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Bepel — Independent Product Studio",
+    title: "Bepel — Web Development, E-commerce & SEO Studio",
     description:
-      "We build useful software, AI tools, and digital products for real-world problems.",
+      "We build custom web & mobile apps, high-converting e-commerce stores, and technical SEO strategies for growing businesses.",
     images: ["/og.png"],
   },
 
@@ -100,7 +100,7 @@ export default function RootLayout({
                   url: "https://bepel.in",
                   logo: "https://bepel.in/favicon.svg",
                   description:
-                    "Independent product studio building useful software, AI tools, and digital products.",
+                    "Independent digital service studio offering custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
                   foundingLocation: "Madurai, India",
                 },
                 {

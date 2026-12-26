@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Bepel. Open to product feedback, collaboration, partnerships, and press inquiries. Replies within 48 hours.",
+    "Get in touch with Bepel for custom web & app development (Next.js / React), e-commerce storefronts, and SEO services. Replies within 48 hours.",
   alternates: {
     canonical: "https://bepel.in/contact",
   },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "https://bepel.in/contact",
     title: "Contact — Bepel",
     description:
-      "Get in touch with Bepel. Open to product feedback, collaboration, partnerships, and press inquiries. Replies within 48 hours.",
+      "Get in touch with Bepel for custom web & app development (Next.js / React), e-commerce storefronts, and SEO services. Replies within 48 hours.",
     images: [
       {
         url: "/og.png",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact — Bepel",
     description:
-      "Get in touch with Bepel. Open to product feedback, collaboration, partnerships, and press inquiries. Replies within 48 hours.",
+      "Get in touch with Bepel for custom web & app development (Next.js / React), e-commerce storefronts, and SEO services. Replies within 48 hours.",
     images: ["/og.png"],
   },
 };
@@ -46,7 +46,7 @@ export default function ContactLayout({
             "@type": "ContactPage",
             name: "Contact Bepel",
             description:
-              "Get in touch with Bepel — open to product feedback, collaboration, partnerships, and press.",
+              "Get in touch with Bepel — available for web & app development, e-commerce, and SEO projects.",
             url: "https://bepel.in/contact",
             isPartOf: {
               "@type": "WebSite",

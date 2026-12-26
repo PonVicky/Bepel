@@ -8,16 +8,16 @@ import { ANIME_IMAGES } from '@/lib/anime-images';
 const fire = "/images/animate_images/fire.png";
 
 const TICKER_TAGS = [
-  { emoji: "🚀", text: "Products" },
   { emoji: "💻", text: "Web Apps" },
-  { emoji: "🤖", text: "AI Tools" },
-  { emoji: "📦", text: "SaaS" },
-  { emoji: "⚡", text: "Ship Fast" },
+  { emoji: "⚡", text: "Next.js" },
+  { emoji: "⚛️", text: "React" },
+  { emoji: "🛒", text: "E-commerce" },
+  { emoji: "🔍", text: "SEO" },
+  { emoji: "📈", text: "Growth" },
+  { emoji: "🚀", text: "Launch" },
   { emoji: "🌍", text: "Global" },
-  { emoji: "🔧", text: "Dev Tools" },
-  { emoji: "📈", text: "Launch" },
-  { emoji: "🧠", text: "Ideas" },
-  { emoji: "✨", text: "Build" },
+  { emoji: "🎯", text: "Conversion" },
+  { emoji: "✨", text: "Custom UI" },
 ];
 
 export default function Hero() {
@@ -56,7 +56,7 @@ export default function Hero() {
 
           {/* Badge */}
           <p className="text-[11px] uppercase tracking-[0.22em] text-medium-gray-highlight mb-8 animate-reveal">
-            Independent Product Studio
+            Web, E-commerce &amp; SEO Team
           </p>
 
           {/* Headline */}
@@ -98,23 +98,23 @@ export default function Hero() {
 
           {/* Supporting text */}
           <p className="text-[15px] sm:text-[16px] text-deep-graphite/60 leading-relaxed max-w-[300px] mb-12 animate-reveal delay-3">
-            We build useful software, AI tools, and digital products for real-world problems.
+            We build custom web &amp; app experiences, e-commerce stores, and SEO strategies that grow your business.
           </p>
 
           {/* Three-step flow */}
           <div className="border-t border-deep-graphite/15 pt-6 animate-reveal delay-4">
             <div className="flex items-start gap-8 text-[11px] uppercase tracking-[0.15em] text-medium-gray-highlight">
               <div className="min-w-max">
-                <p className="text-deep-graphite font-semibold mb-1.5">01 BUILD</p>
-                <p>PRODUCTS</p>
+                <p className="text-deep-graphite font-semibold mb-1.5">01 WEB &amp; APPS</p>
+                <p>NEXT.JS · REACT</p>
               </div>
               <div className="min-w-max">
-                <p className="text-deep-graphite font-semibold mb-1.5">02 LAUNCH</p>
-                <p>FAST</p>
+                <p className="text-deep-graphite font-semibold mb-1.5">02 E-COMMERCE</p>
+                <p>STOREFRONTS</p>
               </div>
               <div className="min-w-max">
-                <p className="text-deep-graphite font-semibold mb-1.5">03 GROW</p>
-                <p>ECOSYSTEM</p>
+                <p className="text-deep-graphite font-semibold mb-1.5">03 SEO</p>
+                <p>GROWTH</p>
               </div>
             </div>
           </div>
@@ -130,10 +130,10 @@ export default function Hero() {
             <div />
             <div className="max-w-[600px] text-right flex flex-col items-end">
               <p className="text-caption uppercase tracking-wider text-medium-gray-highlight mb-4 animate-reveal delay-1">
-                Independent Product Studio
+                Web, E-commerce &amp; SEO Team
               </p>
               <p className="text-body text-soft-gray-highlight max-w-[400px] animate-reveal delay-2 leading-tight uppercase">
-                We build useful software, AI tools, and digital products for real-world problems.
+                We build custom web &amp; app experiences, e-commerce stores, and SEO strategies that grow your business.
               </p>
               <div className="mt-2">
                 <div className="w-[400px] h-[1px] bg-deep-graphite mt-4 animate-reveal delay-3" />
@@ -199,25 +199,25 @@ export default function Hero() {
           <div className="mt-20 flex flex-row items-stretch justify-between border-t border-deep-graphite/20 pt-12">
             <div className="max-w-[500px] animate-reveal delay-5 flex flex-col justify-start">
               <p className="text-[20px] lg:text-heading-sm leading-tight text-deep-graphite font-aftenscreen">
-                BUILDING, LAUNCHING,
-                AND GROWING PRODUCTS
-                UNDER THE BEPEL
-                ECOSYSTEM.
+                DESIGNING, BUILDING,
+                AND SCALING WEB APPS,
+                E-COMMERCE &amp; SEO
+                FOR MODERN BRANDS.
               </p>
             </div>
             <div className="animate-reveal delay-5 flex flex-col justify-end border-l border-deep-graphite/20 pl-10 lg:pl-16">
               <div className="flex items-center flex-nowrap gap-16 lg:gap-24 text-caption uppercase tracking-widest text-medium-gray-highlight mb-1">
                 <div className="min-w-max">
-                  <p className="text-deep-graphite mb-2">01 BUILD</p>
-                  <p>PRODUCTS</p>
+                  <p className="text-deep-graphite mb-2">01 WEB &amp; APPS</p>
+                  <p>NEXT.JS · REACT</p>
                 </div>
                 <div className="min-w-max">
-                  <p className="text-deep-graphite mb-2">02 LAUNCH</p>
-                  <p>FAST</p>
+                  <p className="text-deep-graphite mb-2">02 E-COMMERCE</p>
+                  <p>STOREFRONTS</p>
                 </div>
                 <div className="min-w-max">
-                  <p className="text-deep-graphite mb-2">03 GROW</p>
-                  <p>ECOSYSTEM</p>
+                  <p className="text-deep-graphite mb-2">03 SEO</p>
+                  <p>GROWTH</p>
                 </div>
               </div>
             </div>

@@ -48,11 +48,8 @@ export default function BlogLayout({
             description:
               "Practical guides on web development, e-commerce, and technical SEO.",
             url: "https://bepel.in/blog",
-            publisher: {
-              "@type": "Organization",
-              name: "Bepel",
-              url: "https://bepel.in",
-            },
+            isPartOf: { "@id": "https://bepel.in/#website" },
+            publisher: { "@id": "https://bepel.in/#organization" },
           }),
         }}
       />

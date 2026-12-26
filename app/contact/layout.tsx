@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact — Start Your Web Project",
   description:
-    "Get in touch with Bepel for custom web & app development (Next.js / React), e-commerce storefronts, and SEO services. Replies within 48 hours.",
+    "Get in touch with Bepel in Madurai for custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO services. Replies within 48 hours.",
   alternates: {
     canonical: "https://bepel.in/contact",
   },
@@ -48,10 +48,9 @@ export default function ContactLayout({
             description:
               "Get in touch with Bepel — available for web & app development, e-commerce, and SEO projects.",
             url: "https://bepel.in/contact",
+            mainEntity: { "@id": "https://bepel.in/#organization" },
             isPartOf: {
-              "@type": "WebSite",
-              name: "Bepel",
-              url: "https://bepel.in",
+              "@id": "https://bepel.in/#website",
             },
           }),
         }}

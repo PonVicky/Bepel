@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Products — Web & Mobile Apps",
   description:
     "Explore independent software products built by Bepel — including Stroky, a minimal typing platform, and ManifestDaily, a calm affirmations and focus app for iOS and Android.",
   alternates: {
@@ -43,16 +43,33 @@ export default function ProductsLayout({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            name: "Bepel Products",
-            description:
-              "Independent software products built by Bepel, including Stroky and ManifestDaily.",
-            url: "https://bepel.in/products",
-            isPartOf: {
-              "@type": "WebSite",
-              name: "Bepel",
-              url: "https://bepel.in",
-            },
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                name: "Bepel Products",
+                description:
+                  "Independent software products built by Bepel, including Stroky and ManifestDaily.",
+                url: "https://bepel.in/products",
+                isPartOf: { "@id": "https://bepel.in/#website" },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: "https://bepel.in",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Products",
+                    item: "https://bepel.in/products",
+                  },
+                ],
+              },
+            ],
           }),
         }}
       />

@@ -22,7 +22,7 @@ export const FEATURED_SERVICE: ServiceItem = {
   name: "Custom Web & App Development",
   description:
     "Fast, scalable web applications and marketing websites engineered with Next.js, React, and TypeScript.",
-  image: "/images/service_images/WEBSITEimg.png",
+  image: "/images/service_images/website-dev.webp",
 };
 
 export const SECONDARY_SERVICES: ServiceItem[] = [
@@ -32,7 +32,7 @@ export const SECONDARY_SERVICES: ServiceItem[] = [
     name: "E-commerce Development",
     description:
       "Conversion-focused online storefronts with seamless product discovery, cart flows, and checkout integration.",
-    image: "/images/service_images/E-Commerece.png",
+    image: "/images/service_images/ecommerce.webp",
   },
   {
     number: "03",
@@ -40,7 +40,7 @@ export const SECONDARY_SERVICES: ServiceItem[] = [
     name: "SEO & Search Growth",
     description:
       "Technical SEO, structured data, metadata architecture, and Core Web Vitals optimization built to rank.",
-    image: "/images/service_images/SEOimg.png",
+    image: "/images/service_images/seo.webp",
   },
 ];
 
@@ -52,7 +52,7 @@ export const FEATURED_WEBSITES: WebsiteItem[] = [
     description:
       "An AI-powered, human-guided recruiting platform built under Bepel to streamline candidate discovery, screening, and hiring workflows.",
     url: "https://spotted-v1.vercel.app/",
-    image: "/images/AIHiring/AIHiring.png_644e347c.png",
+    image: "/images/AIHiring/spotted-ai.webp",
   },
   {
     number: "02",
@@ -61,7 +61,7 @@ export const FEATURED_WEBSITES: WebsiteItem[] = [
     description:
       "A product catalog and quote-driven website for a Madurai commercial kitchen equipment manufacturer specializing in SS 304 display counters, fast food stalls, and turnkey setups.",
     url: "https://powerkitchen.bepel.in/",
-    image: "/images/websites/powerkitchen.png",
+    image: "/images/websites/powerkitchen.webp",
   },
   {
     number: "03",
@@ -70,7 +70,7 @@ export const FEATURED_WEBSITES: WebsiteItem[] = [
     description:
       "A high-conversion landing website for a unisex gym and yoga studio in Madurai featuring program showcases, batch timings, and WhatsApp lead capture.",
     url: "https://quaraazfitness.bepel.in/",
-    image: "/images/websites/quaraazfitness-web.png",
+    image: "/images/websites/quaraazfitness-web.webp",
   },
   {
     number: "04",
@@ -79,7 +79,7 @@ export const FEATURED_WEBSITES: WebsiteItem[] = [
     description:
       "A calm early-access waitlist landing page for a daily affirmations, focus, and future-self letter app built under Bepel.",
     url: "https://manifestdaily.bepel.in/",
-    image: "/images/websites/manifestdaily-web.png",
+    image: "/images/websites/manifestdaily-web.webp",
     productHref: "/products/manifestdaily",
   },
 ];

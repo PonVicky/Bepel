@@ -8,6 +8,17 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/"],
       },
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "GPTBot",
+          "PerplexityBot",
+          "ClaudeBot",
+          "Google-Extended",
+        ],
+        allow: "/",
+        disallow: ["/api/"],
+      },
     ],
     sitemap: "https://bepel.in/sitemap.xml",
   };

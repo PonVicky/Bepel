@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Stroky — Typing Platform",
+  title: "Stroky — Minimal Typing Web App",
   description:
     "Stroky is a minimal typing platform built by Bepel, focused on speed, rhythm, and consistency with real-time WPM and accuracy tracking.",
   alternates: {
@@ -43,23 +43,46 @@ export default function StrokyLayout({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            name: "Stroky",
-            description:
-              "A minimal typing platform focused on speed, rhythm, and consistency.",
-            url: "https://bepel.in/products/stroky",
-            applicationCategory: "UtilitiesApplication",
-            operatingSystem: "Web",
-            author: {
-              "@type": "Organization",
-              name: "Bepel",
-              url: "https://bepel.in",
-            },
-            offers: {
-              "@type": "Offer",
-              price: "0",
-              priceCurrency: "USD",
-            },
+            "@graph": [
+              {
+                "@type": "SoftwareApplication",
+                name: "Stroky",
+                description:
+                  "A minimal typing platform focused on speed, rhythm, and consistency.",
+                url: "https://bepel.in/products/stroky",
+                applicationCategory: "UtilitiesApplication",
+                operatingSystem: "Web",
+                author: { "@id": "https://bepel.in/#organization" },
+                offers: {
+                  "@type": "Offer",
+                  price: "0",
+                  priceCurrency: "USD",
+                },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: "https://bepel.in",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Products",
+                    item: "https://bepel.in/products",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: "Stroky",
+                    item: "https://bepel.in/products/stroky",
+                  },
+                ],
+              },
+            ],
           }),
         }}
       />

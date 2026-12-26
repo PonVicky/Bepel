@@ -78,20 +78,8 @@ export default async function BlogArticlePage({
       mainEntityOfPage: url,
       url,
       keywords: post.keywords.join(", "),
-      author: {
-        "@type": "Organization",
-        name: "Bepel",
-        url: "https://bepel.in",
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Bepel",
-        url: "https://bepel.in",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://bepel.in/favicon.svg",
-        },
-      },
+      author: { "@id": "https://bepel.in/#organization" },
+      publisher: { "@id": "https://bepel.in/#organization" },
     },
     {
       "@type": "BreadcrumbList",

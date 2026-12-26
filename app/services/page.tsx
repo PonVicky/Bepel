@@ -7,6 +7,7 @@ import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
 import ServicesCards from "@/components/ServicesCards";
 import { FEATURED_WEBSITES } from "@/lib/services-data";
+import { FAQS } from "@/lib/faq-data";
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -121,6 +122,66 @@ export default function ServicesPage() {
                     </div>
                   </div>
                 )}
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Common Questions Preview (synced with FAQPage schema in services/layout.tsx) */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={slideUp}
+          className="flex flex-col mt-24 md:mt-32"
+        >
+          <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <div className="text-[12px] font-mono font-medium tracking-[0.25em] uppercase text-deep-graphite/60 mb-3">
+                COMMON QUESTIONS
+              </div>
+              <h2 className="text-[36px] sm:text-[48px] md:text-[56px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite uppercase">
+                SERVICE FAQ
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 shrink-0">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 pb-0.5 border-b border-deep-graphite/30 text-[12px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:border-deep-graphite transition-colors"
+              >
+                Read Guides <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 pb-0.5 border-b border-deep-graphite/30 text-[12px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:border-deep-graphite transition-colors"
+              >
+                View all FAQs <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-0">
+            {FAQS.slice(0, 3).map((item, idx) => (
+              <div
+                key={item.number}
+                className={`py-7 border-t border-deep-graphite/10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 ${
+                  idx === 2 ? "border-b" : ""
+                }`}
+              >
+                <div className="lg:col-span-5 flex items-baseline gap-4">
+                  <span className="text-[12px] font-mono font-bold tracking-widest text-deep-graphite/60 tabular-nums shrink-0">
+                    {item.number}
+                  </span>
+                  <h3 className="text-[20px] md:text-[22px] font-aftenscreen font-semibold text-deep-graphite tracking-tight leading-snug">
+                    {item.question}
+                  </h3>
+                </div>
+                <div className="lg:col-span-7 flex items-center">
+                  <p className="text-[14px] md:text-[16px] text-deep-graphite/70 leading-relaxed max-w-[65ch]">
+                    {item.answer}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

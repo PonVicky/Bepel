@@ -18,24 +18,24 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bepel.in"),
 
   title: {
-    default: "Bepel — Web Development, E-commerce & SEO Studio",
+    default: "Bepel — Web Development, E-Commerce & SEO Team in Madurai",
     template: "%s | Bepel",
   },
 
   description:
-    "Bepel is an independent digital service studio specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
+    "Bepel is a collaborative digital team in Madurai specializing in custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
 
   keywords: [
     "Bepel",
     "bepel.in",
-    "web development studio",
+    "web development Madurai",
+    "web development team India",
     "Next.js development",
     "React web apps",
     "e-commerce development",
-    "technical SEO",
-    "SEO services",
+    "technical SEO services",
+    "Core Web Vitals optimization",
     "custom web applications",
-    "Stroky",
   ],
 
   alternates: {
@@ -46,24 +46,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://bepel.in",
     siteName: "Bepel",
-    title: "Bepel — Web Development, E-commerce & SEO Studio",
+    title: "Bepel — Web Development, E-Commerce & SEO Team in Madurai",
     description:
-      "We build custom web & mobile apps, high-converting e-commerce stores, and technical SEO strategies for growing businesses.",
+      "We build custom Next.js web applications, conversion-focused e-commerce storefronts, and technical SEO strategies for growing businesses.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Bepel — Web Development, E-commerce & SEO Studio",
+        alt: "Bepel — Web Development, E-Commerce & SEO Team in Madurai",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Bepel — Web Development, E-commerce & SEO Studio",
+    title: "Bepel — Web Development, E-Commerce & SEO Team in Madurai",
     description:
-      "We build custom web & mobile apps, high-converting e-commerce stores, and technical SEO strategies for growing businesses.",
+      "We build custom Next.js web applications, conversion-focused e-commerce storefronts, and technical SEO strategies for growing businesses.",
     images: ["/og.png"],
   },
 
@@ -101,14 +101,39 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@graph": [
                 {
-                  "@type": "Organization",
+                  "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
                   "@id": "https://bepel.in/#organization",
                   name: "Bepel",
                   url: "https://bepel.in",
                   logo: "https://bepel.in/favicon.svg",
+                  image: "https://bepel.in/og.png",
                   description:
-                    "Independent digital service studio offering custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
+                    "Collaborative digital team in Madurai offering custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
+                  email: "bepelofficial@gmail.com",
+                  telephone: "+91-91596-44947",
                   foundingLocation: "Madurai, India",
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Madurai",
+                    addressRegion: "Tamil Nadu",
+                    addressCountry: "IN",
+                  },
+                  areaServed: ["Madurai", "India", "Worldwide"],
+                  knowsAbout: [
+                    "Next.js",
+                    "React",
+                    "TypeScript",
+                    "E-Commerce Development",
+                    "Technical SEO",
+                    "Core Web Vitals",
+                  ],
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "sales",
+                    email: "bepelofficial@gmail.com",
+                    telephone: "+91-91596-44947",
+                    availableLanguage: ["English", "Tamil"],
+                  },
                 },
                 {
                   "@type": "WebSite",

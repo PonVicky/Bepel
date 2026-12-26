@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import VerticalCutReveal from '../fancy/text/vertical-cut-reveal';
 import { ImageTrail } from '../ui/image-trail';
 import { ANIME_IMAGES } from '@/lib/anime-images';
@@ -86,9 +87,12 @@ export default function Hero() {
               <span className="text-[62px] sm:text-[76px] font-aftenscreen leading-[0.88] tracking-tight text-soft-gray-highlight">
                 &
               </span>
-              <img
+              <Image
                 src={fire}
                 alt=""
+                width={62}
+                height={62}
+                priority
                 className="w-[52px] h-[52px] sm:w-[62px] sm:h-[62px] object-contain"
               />
               <span className="text-[62px] sm:text-[76px] font-semibold font-aftenscreen leading-[0.88] tracking-tight text-deep-graphite">
@@ -154,9 +158,12 @@ export default function Hero() {
                   <span className="text-[78px] lg:text-[116px] xl:text-[156px] 2xl:text-[180px] font-aftenscreen leading-[0.95] tracking-tight md:tracking-display text-soft-gray-highlight">
                     &
                   </span>
-                  <img
+                  <Image
                     src={fire}
                     alt=""
+                    width={160}
+                    height={160}
+                    priority
                     className="w-16 lg:w-28 xl:w-[140px] 2xl:w-[160px] object-contain self-center"
                     style={{ height: "auto" }}
                   />

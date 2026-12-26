@@ -1,0 +1,26 @@
+# Bepel
+
+> Collaborative digital team based in Madurai, Tamil Nadu, India, specializing in custom web and app development (Next.js / React), conversion-focused e-commerce storefronts, and technical SEO for clients locally and worldwide.
+
+## Primary Services
+- [Services Overview](https://bepel.in/services): Custom Web & App Development (`Next.js`, `React`, `TypeScript`), E-Commerce Development (storefronts, cart & checkout flows), and SEO & Search Growth (technical SEO, structured data, Core Web Vitals).
+- [About Bepel](https://bepel.in/about): Team approach, 5-step process (`Discover → Architect → Build → Launch → Grow`), and Madurai + global delivery.
+- [Contact](https://bepel.in/contact): Direct project inquiries (`bepelofficial@gmail.com`, `+91 91596 44947`).
+
+## Client Websites Built Under Bepel
+- [Spotted AI](https://spotted-v1.vercel.app/): Human-guided AI recruiting platform.
+- [Power Kitchen Equipments](https://powerkitchen.bepel.in/): Commercial kitchen equipment catalog and quote-driven website in Madurai.
+- [Quaraa'z Fitness & Yoga](https://quaraazfitness.bepel.in/): Unisex gym and yoga studio landing page in Madurai.
+- [ManifestDaily Web](https://manifestdaily.bepel.in/): Waitlist and product landing website for ManifestDaily.
+
+## Guides & FAQ
+- [Blog & Guides](https://bepel.in/blog): Practical guides for founders and business owners.
+- [How much does a business website cost in Madurai? (2026 Guide)](https://bepel.in/blog/website-cost-madurai): Pricing breakdown for static (₹10k–₹25k), dynamic Next.js/React (₹25k–₹60k), and e-commerce (₹40k–₹1.2L) websites in Madurai and Tamil Nadu.
+- [Custom Next.js Website vs. WordPress](https://bepel.in/blog/nextjs-vs-wordpress): Comparison on speed, security, SEO, and long-term cost.
+- [Why Fast Websites (Core Web Vitals) Rank Higher on Google](https://bepel.in/blog/why-fast-websites-core-web-vitals-rank-higher): LCP, INP, CLS, and frontend performance engineering.
+- [Frequently Asked Questions](https://bepel.in/faq): Answers on services, pricing tiers, 1–6 week timelines, code ownership, and technical SEO.
+
+## In-House Products
+- [Products Directory](https://bepel.in/products): Web and mobile products built by Bepel.
+- [Stroky](https://bepel.in/products/stroky): Minimal typing web app built with Next.js and TypeScript (`https://stroky.vercel.app/`).
+- [ManifestDaily](https://bepel.in/products/manifestdaily): Daily affirmations, focus sessions, and sealed future-self letters app for [iOS App Store](https://apps.apple.com/in/app/manifestdaily-affirmations/id6780954528) and [Google Play](https://play.google.com/store/apps/details?id=com.bepel.manifestdaily&hl=en_IN).

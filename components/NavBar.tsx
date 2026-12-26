@@ -166,22 +166,39 @@ export default function Navbar() {
                         <div className="space-y-2">
                             <p className="text-[10px] text-black/75 uppercase tracking-widest">Other</p>
                             <ul className="space-y-1">
-                                {["Privacy Policy", "Terms of Service", "Cookie Policy"].map((item) => (
-                                    <li key={item}>
-                                        <span className="text-xs font-medium text-black/75 inline-block">
-                                            {item}
-                                        </span>
-                                    </li>
-                                ))}
+                                <li>
+                                    <Link
+                                        href="/privacy"
+                                        onClick={() => setIsOpen(false)}
+                                        className="text-xs font-medium text-black inline-block"
+                                    >
+                                        <LetterSwapForward label="Privacy Policy" staggerDuration={0.01} />
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/terms"
+                                        onClick={() => setIsOpen(false)}
+                                        className="text-xs font-medium text-black inline-block"
+                                    >
+                                        <LetterSwapForward label="Terms & Conditions" staggerDuration={0.01} />
+                                    </Link>
+                                </li>
                             </ul>
                         </div>
 
                         {/* Social */}
                         <div className="mt-auto space-y-1">
                             <p className="text-[10px] text-black/75 uppercase tracking-widest">Social media</p>
-                            <span className="text-xs font-medium text-black/75 inline-block">
-                                Instagram (Coming soon)
-                            </span>
+                            <a
+                                href="https://www.instagram.com/bepel.tech/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setIsOpen(false)}
+                                className="text-xs font-medium text-black inline-block"
+                            >
+                                <LetterSwapForward label="Instagram" staggerDuration={0.01} />
+                            </a>
                         </div>
                     </div>
                 </div>

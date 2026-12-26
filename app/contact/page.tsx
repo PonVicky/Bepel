@@ -296,6 +296,20 @@ export default function ContactPage() {
                     91596 44947
                   </Link>
                 </div>
+
+                <div className="flex flex-col gap-2">
+                  <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-deep-graphite/60">
+                    WhatsApp Business
+                  </p>
+                  <a
+                    href="https://wa.me/919159644947?text=Hi%20Bepel%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[16px] md:text-[17px] font-medium text-deep-graphite border-b border-deep-graphite/20 pb-0.5 w-fit hover:border-deep-graphite transition-colors duration-200"
+                  >
+                    Chat on WhatsApp ↗
+                  </a>
+                </div>
               </div>
 
               <div className="w-full h-px bg-deep-graphite/10" />
@@ -595,8 +609,8 @@ export default function ContactPage() {
                         </label>
                         <span
                           className={`text-[11px] font-mono tabular-nums ${form.message.length > 4500
-                              ? "text-red-600"
-                              : "text-deep-graphite/60"
+                            ? "text-red-600"
+                            : "text-deep-graphite/60"
                             }`}
                           aria-live="polite"
                           aria-label={`${form.message.length} of 5000 characters`}
@@ -709,7 +723,7 @@ export default function ContactPage() {
                             Sending…
                           </>
                         ) : (
-                          "Send Message"
+                          "Send Email"
                         )}
                       </button>
 

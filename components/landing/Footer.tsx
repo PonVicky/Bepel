@@ -22,58 +22,78 @@ export default function Footer() {
           <span className="text-5xl pb-2 font-aftenscreen font-black tracking-tight text-deep-graphite">Bepel</span>
         </div>
 
-        {/* Right: Columns */}
-        <div className="flex flex-wrap gap-12 sm:gap-16 md:gap-32 text-[14px]">
-          {/* Column 1 */}
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-2">
-              <span className="font-bold text-deep-graphite">Team</span>
-              <Link href="/about" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
-                About
-              </Link>
-              <Link href="/services" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
-                Services
-              </Link>
-              <Link href="/products" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
-                Products
-              </Link>
-              <Link href="/blog" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
-                Blog
-              </Link>
-              <Link href="/faq" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
-                FAQ
-              </Link>
-            </div>
-            <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/65 font-medium">
-              <span>Privacy Policy</span>
-              <span>Terms of Service</span>
-              <span>Cookie Policy</span>
-            </div>
+        {/* Right: 4 Balanced Columns */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-10 lg:gap-16 text-[14px] w-full md:w-auto">
+          {/* Column 1: Team */}
+          <div className="flex flex-col gap-2.5">
+            <span className="font-bold text-deep-graphite">Team</span>
+            <Link href="/services" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              Services
+            </Link>
+            <Link href="/about" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              About
+            </Link>
+            <Link href="/blog" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              Blog
+            </Link>
+            <Link href="/faq" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              FAQ
+            </Link>
           </div>
 
-          {/* Column 2 */}
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-2">
-              <span className="font-bold text-deep-graphite">Products</span>
-              <Link
-                href="/products/stroky"
-                className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors"
-              >
-                Stroky
-              </Link>
-              <Link
-                href="/products/manifestdaily"
-                className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors"
-              >
-                ManifestDaily
-              </Link>
-            </div>
-            <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/65 font-medium">
-              <span>Instagram (Coming soon)</span>
-              <Link href="/contact" className="hover:text-deep-graphite transition-colors">
-                Contact
-              </Link>
-            </div>
+          {/* Column 2: Products */}
+          <div className="flex flex-col gap-2.5">
+            <span className="font-bold text-deep-graphite">Products</span>
+            <Link href="/products" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              All Products
+            </Link>
+            <Link
+              href="/products/stroky"
+              className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors"
+            >
+              Stroky
+            </Link>
+            <Link
+              href="/products/manifestdaily"
+              className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors"
+            >
+              ManifestDaily
+            </Link>
+          </div>
+
+          {/* Column 3: Connect */}
+          <div className="flex flex-col gap-2.5">
+            <span className="font-bold text-deep-graphite">Connect</span>
+            <Link href="/contact" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              Contact
+            </Link>
+            <a
+              href="https://wa.me/919159644947?text=Hi%20Bepel%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors"
+            >
+              WhatsApp
+            </a>
+            <a
+              href="https://www.instagram.com/bepel.tech/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors"
+            >
+              Instagram
+            </a>
+          </div>
+
+          {/* Column 4: Legal */}
+          <div className="flex flex-col gap-2.5">
+            <span className="font-bold text-deep-graphite">Legal</span>
+            <Link href="/privacy" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="text-deep-graphite/75 hover:text-deep-graphite font-medium transition-colors">
+              Terms &amp; Conditions
+            </Link>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -111,6 +112,7 @@ export default function RootLayout({
                     "Collaborative digital team in Madurai offering custom web & app development (Next.js / React), e-commerce storefronts, and technical SEO.",
                   email: "bepelofficial@gmail.com",
                   telephone: "+91-91596-44947",
+                  sameAs: ["https://www.instagram.com/bepel.tech/"],
                   foundingLocation: "Madurai, India",
                   address: {
                     "@type": "PostalAddress",
@@ -147,7 +149,10 @@ export default function RootLayout({
           }}
         />
 
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <WhatsAppButton />
+        </MotionProvider>
       </body>
     </html>
   );

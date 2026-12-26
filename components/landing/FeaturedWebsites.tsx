@@ -212,15 +212,26 @@ export default function FeaturedWebsites() {
                   </p>
                 </div>
 
-                <a
-                  href={activeSite.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${activeSite.name} (opens in a new tab)`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors shrink-0 w-fit"
-                >
-                  Visit Site <span aria-hidden="true">↗</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href={activeSite.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${activeSite.name} (opens in a new tab)`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors shrink-0 w-fit"
+                  >
+                    Visit Site <span aria-hidden="true">↗</span>
+                  </a>
+                  {activeSite.productHref && (
+                    <Link
+                      href={activeSite.productHref}
+                      aria-label={`View ${activeSite.name} app product page`}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-graphite text-canvas-white text-[11px] font-mono font-bold tracking-[0.15em] uppercase hover:bg-deep-graphite/85 transition-colors shrink-0 w-fit"
+                    >
+                      Get the App <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

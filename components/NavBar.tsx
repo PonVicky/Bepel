@@ -15,9 +15,11 @@ export default function Navbar() {
     const { scrollYProgress } = useScroll();
     const navLinks = [
         { label: "Services", href: "/services"         },
-        { label: "Case Studies", href: "/work/stroky"       },
-        { label: "About",    href: "/about"             },
-        { label: "Contact",  href: "/contact"           },
+        { label: "Products", href: "/products"         },
+        { label: "Blog",     href: "/blog"             },
+        { label: "FAQ",      href: "/faq"              },
+        { label: "About",    href: "/about"            },
+        { label: "Contact",  href: "/contact"          },
     ];
 
     useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -80,7 +82,7 @@ export default function Navbar() {
                     className={`
                         relative transition-[width,height,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]
                         ${isOpen
-                            ? "w-[256px] h-[540px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-[32px] bg-surface-drawer shadow-2xl py-4 px-1 flex flex-col"
+                            ? "w-[256px] h-[560px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto no-scrollbar overscroll-contain rounded-[32px] bg-surface-drawer shadow-2xl py-4 px-1 flex flex-col"
                             : "w-[188px] md:w-[240px] h-[40px] md:h-[48px] overflow-hidden rounded-[20px] md:rounded-[24px] bg-black shadow-lg p-1"
                         }
                     `}
@@ -136,7 +138,7 @@ export default function Navbar() {
                     <div
                         id="nav-menu-drawer"
                         className={`
-                            mt-8 transition-opacity duration-300 px-4 flex-1 flex flex-col pb-4
+                            mt-6 transition-opacity duration-300 px-4 flex-1 flex flex-col pb-4
                             ${isOpen ? "opacity-100 delay-200" : "opacity-0 pointer-events-none hidden"}
                         `}
                     >
@@ -158,7 +160,7 @@ export default function Navbar() {
                             </ul>
                         </div>
 
-                        <div className="my-6 border-t border-black/10"></div>
+                        <div className="my-5 border-t border-black/10"></div>
 
                         {/* Legal */}
                         <div className="space-y-2">

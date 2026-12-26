@@ -34,8 +34,14 @@ export default function Footer() {
               <Link href="/services" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
                 Services
               </Link>
-              <Link href="/work/stroky" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
-                Case Studies
+              <Link href="/products" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
+                Products
+              </Link>
+              <Link href="/blog" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
+                Blog
+              </Link>
+              <Link href="/faq" className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors">
+                FAQ
               </Link>
             </div>
             <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/65 font-medium">
@@ -48,12 +54,18 @@ export default function Footer() {
           {/* Column 2 */}
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <span className="font-bold text-deep-graphite">Work</span>
+              <span className="font-bold text-deep-graphite">Products</span>
               <Link
-                href="/work/stroky"
+                href="/products/stroky"
                 className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors"
               >
-                Stroky Case Study
+                Stroky
+              </Link>
+              <Link
+                href="/products/manifestdaily"
+                className="text-deep-graphite/80 hover:text-deep-graphite font-semibold transition-colors"
+              >
+                ManifestDaily
               </Link>
             </div>
             <div className="flex flex-col gap-1.5 text-[12px] text-deep-graphite/65 font-medium">

@@ -52,8 +52,9 @@ const CATEGORIES = [
   { n: "05", label: "Ongoing Support", desc: "Continuous iteration, feature upgrades, and growth tuning post-launch." },
 ];
 
-const CASE_STUDIES = [
-  { name: "Stroky", status: "CASE STUDY", category: "Web App · Next.js", href: "/work/stroky" },
+const PRODUCTS = [
+  { name: "Stroky", status: "LIVE", category: "Typing Platform · Web", href: "/products/stroky" },
+  { name: "ManifestDaily", status: "LIVE", category: "Mindfulness · iOS & Android", href: "/products/manifestdaily" },
 ];
 
 const PRINCIPLES = [
@@ -307,7 +308,7 @@ export default function AboutPage() {
         <Divider />
 
         {/* ══════════════════════════════════════════════════════════════════
-            5 — SELECTED WORK
+            5 — OUR PRODUCTS
         ══════════════════════════════════════════════════════════════════ */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-20 md:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
@@ -321,24 +322,32 @@ export default function AboutPage() {
               className="lg:col-span-5"
             >
               <p className="text-[11px] font-mono tracking-[0.25em] uppercase text-deep-graphite/60 mb-6">
-                SELECTED WORK
+                IN-HOUSE PRODUCTS
               </p>
               <h2 className="text-[40px] sm:text-[48px] md:text-[56px] font-aftenscreen font-black leading-[0.9] tracking-tighter text-deep-graphite mb-6">
                 Craft Shown<br />In Practice.
               </h2>
               <p className="text-[15px] md:text-[16px] text-deep-graphite/60 leading-relaxed">
-                Every build we deliver is held to the same standard of speed,
-                clarity, and technical polish — exemplified by our case studies.
+                Alongside client services, we build and ship our own web and
+                mobile products — held to the same standard of speed and craft.
               </p>
-              <Link
-                href="/#services-section"
-                className="inline-flex items-center gap-2 mt-8 pb-0.5 border-b border-deep-graphite/25 text-[13px] font-mono font-bold tracking-wider uppercase text-deep-graphite hover:border-deep-graphite transition-colors duration-200"
-              >
-                Explore our services <span>→</span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-6 mt-8">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 pb-0.5 border-b border-deep-graphite/25 text-[13px] font-mono font-bold tracking-wider uppercase text-deep-graphite hover:border-deep-graphite transition-colors duration-200"
+                >
+                  Explore our services <span>→</span>
+                </Link>
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 pb-0.5 border-b border-deep-graphite/25 text-[13px] font-mono font-bold tracking-wider uppercase text-deep-graphite hover:border-deep-graphite transition-colors duration-200"
+                >
+                  View products <span>→</span>
+                </Link>
+              </div>
             </motion.div>
 
-            {/* Right — case studies */}
+            {/* Right — products */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -346,28 +355,28 @@ export default function AboutPage() {
               variants={stagger}
               className="lg:col-span-7"
             >
-              {CASE_STUDIES.map((study, i) => (
+              {PRODUCTS.map((product, i) => (
                 <motion.div
-                  key={study.name}
+                  key={product.name}
                   variants={childFade}
-                  className={`flex items-center justify-between gap-6 py-6 border-t border-deep-graphite/10 ${i === CASE_STUDIES.length - 1 ? "border-b" : ""
+                  className={`flex items-center justify-between gap-6 py-6 border-t border-deep-graphite/10 ${i === PRODUCTS.length - 1 ? "border-b" : ""
                     }`}
                 >
                   <div className="flex items-center gap-5">
                     <span className="text-[10px] font-mono font-bold tracking-widest leading-none px-2 py-0.5 shrink-0 bg-deep-graphite text-white">
-                      {study.status}
+                      {product.status}
                     </span>
 
                     <Link
-                      href={study.href}
+                      href={product.href}
                       className="text-[19px] md:text-[21px] font-aftenscreen font-bold tracking-tight text-deep-graphite hover:text-deep-graphite/60 transition-colors duration-200"
                     >
-                      {study.name}
+                      {product.name}
                     </Link>
                   </div>
 
                   <span className="text-[11px] font-mono tracking-widest uppercase text-deep-graphite/60 shrink-0">
-                    {study.category}
+                    {product.category}
                   </span>
                 </motion.div>
               ))}

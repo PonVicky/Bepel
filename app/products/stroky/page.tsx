@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
 
-// Animation variant for clean slide-ups
 const slideUpVariant = {
   hidden: { opacity: 0, y: 40 },
   visible: {
@@ -16,7 +15,6 @@ const slideUpVariant = {
   },
 };
 
-// Animation variant for slide-in from left
 const slideLeftVariant = {
   hidden: { opacity: 0, x: -40 },
   visible: {
@@ -26,7 +24,6 @@ const slideLeftVariant = {
   },
 };
 
-// Animation variant for slide-in from right
 const slideRightVariant = {
   hidden: { opacity: 0, x: 40 },
   visible: {
@@ -36,19 +33,18 @@ const slideRightVariant = {
   },
 };
 
-export default function StrokyCaseStudyPage() {
+export default function StrokyProductPage() {
   return (
     <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
-      {/* Top Navigation */}
       <Navbar />
 
-      {/* Main Content Area */}
-      <main id="main-content" className="flex-grow pt-24 md:pt-30 flex flex-col overflow-hidden">
-
+      <main
+        id="main-content"
+        className="flex-grow pt-24 md:pt-30 flex flex-col overflow-hidden"
+      >
         {/* 1. HERO SECTION */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-12 md:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-
             {/* Left: Text Content */}
             <motion.div
               initial="hidden"
@@ -57,14 +53,16 @@ export default function StrokyCaseStudyPage() {
               variants={slideLeftVariant}
               className="lg:col-span-5 flex flex-col items-start"
             >
-              <div className="border border-deep-graphite/20 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest font-bold uppercase text-deep-graphite/60 inline-block mb-6">
-                CASE STUDY · TYPING PLATFORM
+              <div className="border border-deep-graphite/20 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest font-bold uppercase text-deep-graphite/65 inline-block mb-6">
+                PRODUCT · TYPING PLATFORM
               </div>
               <h1 className="text-[56px] sm:text-[72px] md:text-[88px] font-aftenscreen font-black leading-none text-deep-graphite uppercase tracking-tight">
                 STROKY
               </h1>
               <p className="text-[16px] md:text-[18px] text-deep-graphite/70 font-medium leading-relaxed mt-6 max-w-md">
-                Improve speed, accuracy, and focus through an immersive typing experience. Engineered for crisp responsiveness and aesthetic purity.
+                Improve speed, accuracy, and focus through an immersive typing
+                experience. Engineered for crisp responsiveness and aesthetic
+                purity.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mt-8 md:mt-12 w-full sm:w-auto">
@@ -74,18 +72,18 @@ export default function StrokyCaseStudyPage() {
                   rel="noopener noreferrer"
                   className="bg-black text-white px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-black/85 transition-colors text-center border border-black shadow-sm flex-1 sm:flex-none"
                 >
-                  VISIT LIVE SITE
+                  LAUNCH STROKY
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/products"
                   className="border border-deep-graphite/20 bg-white text-deep-graphite px-8 py-4 text-[13px] font-mono font-bold tracking-widest uppercase hover:bg-canvas-white transition-colors text-center flex-1 sm:flex-none shadow-sm"
                 >
-                  BUILD SIMILAR
+                  ALL PRODUCTS
                 </Link>
               </div>
             </motion.div>
 
-            {/* Right: Case Study Hero Image */}
+            {/* Right: Product Hero Image */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -115,7 +113,6 @@ export default function StrokyCaseStudyPage() {
         {/* 2. FEATURES LIST SECTION ("01") */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-12 md:py-20">
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-24 items-start">
-
             {/* Left Column: Big "01" indicator */}
             <motion.div
               initial="hidden"
@@ -142,14 +139,14 @@ export default function StrokyCaseStudyPage() {
                   DIGITAL RHYTHM
                 </h2>
                 <p className="text-[20px] md:text-[24px] text-deep-graphite font-medium leading-relaxed max-w-3xl mb-16">
-                  Stroky focuses on speed, rhythm, and consistency while keeping distractions away. Every element is refined to ensure your flow remains unbroken.
+                  Stroky focuses on speed, rhythm, and consistency while keeping
+                  distractions away. Every element is refined to ensure your
+                  flow remains unbroken.
                 </p>
               </motion.div>
 
               {/* 2x2 Grid of features */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 w-full">
-
-                {/* Feature 1 */}
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
@@ -161,11 +158,11 @@ export default function StrokyCaseStudyPage() {
                     Typing Tests
                   </h3>
                   <p className="text-[14px] md:text-[15px] text-deep-graphite/70 leading-relaxed font-medium">
-                    Precision-engineered challenges designed to push your boundaries.
+                    Precision-engineered challenges designed to push your
+                    boundaries.
                   </p>
                 </motion.div>
 
-                {/* Feature 2 */}
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
@@ -181,7 +178,6 @@ export default function StrokyCaseStudyPage() {
                   </p>
                 </motion.div>
 
-                {/* Feature 3 */}
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
@@ -193,11 +189,11 @@ export default function StrokyCaseStudyPage() {
                     Real-time Metrics
                   </h3>
                   <p className="text-[14px] md:text-[15px] text-deep-graphite/70 leading-relaxed font-medium">
-                    Instant feedback on WPM, accuracy, and rhythmic consistency.
+                    Instant feedback on WPM, accuracy, and rhythmic
+                    consistency.
                   </p>
                 </motion.div>
 
-                {/* Feature 4 */}
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
@@ -209,10 +205,10 @@ export default function StrokyCaseStudyPage() {
                     Progress Tracking
                   </h3>
                   <p className="text-[14px] md:text-[15px] text-deep-graphite/70 leading-relaxed font-medium">
-                    Historical data visualized through elegant monochrome charts.
+                    Historical data visualized through elegant monochrome
+                    charts.
                   </p>
                 </motion.div>
-
               </div>
             </div>
           </div>
@@ -226,8 +222,6 @@ export default function StrokyCaseStudyPage() {
         {/* 3. TYPING INTERFACE SECTION */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-12 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-
-            {/* Left: Typing Interface Mockup */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -246,7 +240,6 @@ export default function StrokyCaseStudyPage() {
               </div>
             </motion.div>
 
-            {/* Right: Info Text */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -258,7 +251,8 @@ export default function StrokyCaseStudyPage() {
                 Typing Interface
               </h2>
               <p className="text-[16px] md:text-[18px] text-deep-graphite/70 font-medium leading-relaxed max-w-md">
-                Crafted with a focus on editorial typography, ensuring every keystroke feels intentional and every word has breathing room.
+                Crafted with a focus on editorial typography, ensuring every
+                keystroke feels intentional and every word has breathing room.
               </p>
             </motion.div>
           </div>
@@ -272,8 +266,6 @@ export default function StrokyCaseStudyPage() {
         {/* 4. STATISTICS DASHBOARD SECTION */}
         <section className="w-full max-w-[1440px] mx-auto px-6 py-12 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-
-            {/* Left: Info Text (Desktop first, mobile last order) */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -285,11 +277,12 @@ export default function StrokyCaseStudyPage() {
                 Statistics Dashboard
               </h2>
               <p className="text-[16px] md:text-[18px] text-deep-graphite/70 font-medium leading-relaxed max-w-md">
-                Comprehensive post-session analytics that break down your performance into actionable insights, visualized with brutalist precision.
+                Comprehensive post-session analytics that break down your
+                performance into actionable insights, visualized with brutalist
+                precision.
               </p>
             </motion.div>
 
-            {/* Right: Statistics Dashboard Mockup */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -319,25 +312,25 @@ export default function StrokyCaseStudyPage() {
             variants={slideUpVariant}
             className="bg-black text-white p-8 md:p-16 rounded-[32px] overflow-hidden flex flex-col justify-start"
           >
-            <div className="text-[11px] md:text-[12px] font-mono tracking-[0.25em] text-white/50 mb-8 font-bold">
+            <div className="text-[11px] md:text-[12px] font-mono tracking-[0.25em] text-white/60 mb-8 font-bold">
               BUILT WITH
             </div>
             <div className="flex flex-wrap items-center gap-8 md:gap-16">
-              {["Next.js", "TypeScript", "TailwindCSS", "Vercel"].map((tech) => (
-                <span
-                  key={tech}
-                  className="text-[20px] md:text-[28px] font-medium tracking-tight pb-2 border-b border-white/20 hover:border-white transition-colors duration-300"
-                >
-                  {tech}
-                </span>
-              ))}
+              {["Next.js", "TypeScript", "TailwindCSS", "Vercel"].map(
+                (tech) => (
+                  <span
+                    key={tech}
+                    className="text-[20px] md:text-[28px] font-medium tracking-tight pb-2 border-b border-white/20 hover:border-white transition-colors duration-300"
+                  >
+                    {tech}
+                  </span>
+                )
+              )}
             </div>
           </motion.div>
         </section>
-
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

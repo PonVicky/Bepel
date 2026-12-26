@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/landing/Footer";
@@ -85,15 +86,26 @@ export default function ServicesPage() {
                     {site.description}
                   </p>
                   <div className="w-full h-px bg-deep-graphite/10 my-6" />
-                  <a
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${site.name} (opens in a new tab)`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
-                  >
-                    Visit Site <span aria-hidden="true">↗</span>
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${site.name} (opens in a new tab)`}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-deep-graphite/15 text-[11px] font-mono font-bold tracking-[0.15em] uppercase text-deep-graphite hover:bg-deep-graphite hover:text-canvas-white transition-colors"
+                    >
+                      Visit Site <span aria-hidden="true">↗</span>
+                    </a>
+                    {site.productHref && (
+                      <Link
+                        href={site.productHref}
+                        aria-label={`View ${site.name} app product page`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-graphite text-canvas-white text-[11px] font-mono font-bold tracking-[0.15em] uppercase hover:bg-deep-graphite/85 transition-colors"
+                      >
+                        Get the App <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
 
                 {site.image && (

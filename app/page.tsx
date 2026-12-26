@@ -3,6 +3,7 @@ import Hero from "@/components/landing/Hero";
 import WhatWeDo from "@/components/landing/WhatWeDo";
 import AboutBepel from "@/components/landing/AboutBepel";
 import FeaturedWebsites from "@/components/landing/FeaturedWebsites";
+import Products from "@/components/landing/Products";
 import Footer from "@/components/landing/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
 
@@ -16,6 +17,7 @@ export default function Home() {
         <WhatWeDo />
         <AboutBepel />
         <FeaturedWebsites />
+        <Products />
       </main>
       <Footer />
     </div>

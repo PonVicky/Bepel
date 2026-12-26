@@ -13,6 +13,7 @@ export interface WebsiteItem {
   description: string;
   url: string;
   image?: string;
+  productHref?: string;
 }
 
 export const FEATURED_SERVICE: ServiceItem = {
@@ -69,7 +70,7 @@ export const FEATURED_WEBSITES: WebsiteItem[] = [
     description:
       "A high-conversion landing website for a unisex gym and yoga studio in Madurai featuring program showcases, batch timings, and WhatsApp lead capture.",
     url: "https://quaraazfitness.bepel.in/",
-    image: "/images/websites/quaraazfitness.png",
+    image: "/images/websites/quaraazfitness-web.png",
   },
   {
     number: "04",
@@ -78,6 +79,7 @@ export const FEATURED_WEBSITES: WebsiteItem[] = [
     description:
       "A calm early-access waitlist landing page for a daily affirmations, focus, and future-self letter app built under Bepel.",
     url: "https://manifestdaily.bepel.in/",
-    image: "/images/websites/manifestdaily.png",
+    image: "/images/websites/manifestdaily-web.png",
+    productHref: "/products/manifestdaily",
   },
 ];

@@ -17,7 +17,11 @@ export interface BlogPost {
   description: string;
   category: string;
   publishedAt: string;
+  publishedLabel: string;
+  author: string;
   readTime: string;
+  coverImage: string;
+  coverAlt: string;
   keywords: string[];
   keyTakeaways?: string[];
   sections: BlogSection[];
@@ -41,7 +45,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "A no nonsense look at the cost of static, dynamic and e-commerce websites in Madurai for 2026. What drives the price, the hidden costs to watch out for and how you go about selecting the right one.",
     category: "PRICING & PLANNING",
     publishedAt: "2026-12-26",
+    publishedLabel: "26 Dec 2026",
+    author: "Bepel Team",
     readTime: "5 min read",
+    coverImage: "/images/service_images/website-dev.webp",
+    coverAlt: "Clean modern workspace representing custom web engineering and transparent website pricing",
     keywords: [
       "business website cost Madurai",
       "website development cost in Madurai",
@@ -111,7 +119,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "Custom Next.js websites versus WordPress for small businesses and e-commerce brands—speed, SEO, security and long term cost.",
     category: "ARCHITECTURE GUIDE",
     publishedAt: "2026-12-26",
+    publishedLabel: "26 Dec 2026",
+    author: "Bepel Team",
     readTime: "5 min read",
+    coverImage: "/images/service_images/ecommerce.webp",
+    coverAlt: "Modern storefront interface engineered with Next.js",
     keywords: [
       "Next.js vs WordPress",
       "custom website vs WordPress",
@@ -179,7 +191,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "Learn how Core Web Vitals (LCP, INP and CLS) impact Google rankings, conversion rates and mobile bounce rates and how clean Next.js engineering can improve them.",
     category: "TECHNICAL SEO",
     publishedAt: "2026-12-26",
+    publishedLabel: "26 Dec 2026",
+    author: "Bepel Team",
     readTime: "4 min read",
+    coverImage: "/images/service_images/seo.webp",
+    coverAlt: "Performance analytics and Core Web Vitals optimization display",
     keywords: [
       "Core Web Vitals SEO",
       "why fast websites rank higher",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/NavBar";
+import Breadcrumb from "@/components/Breadcrumb";
 import Footer from "@/components/landing/Footer";
 
 export const metadata: Metadata = {
@@ -41,9 +42,13 @@ export default function PrivacyPolicyPage() {
 
       <main
         id="main-content"
-        className="flex-1 pt-28 md:pt-40 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto"
+        className="flex-1 pt-20 md:pt-28 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto"
       >
         <article className="max-w-3xl">
+          <Breadcrumb
+            items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
+            className="mb-4 md:mb-5"
+          />
           <div className="text-[12px] font-mono font-medium tracking-[0.25em] uppercase text-deep-graphite/60 mb-3">
             LEGAL · LAST UPDATED: DECEMBER 27, 2026
           </div>

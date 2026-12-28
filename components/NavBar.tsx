@@ -14,12 +14,13 @@ export default function Navbar() {
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll();
     const navLinks = [
-        { label: "Services", href: "/services"         },
-        { label: "Products", href: "/products"         },
-        { label: "Blog",     href: "/blog"             },
-        { label: "FAQ",      href: "/faq"              },
-        { label: "About",    href: "/about"            },
-        { label: "Contact",  href: "/contact"          },
+        { label: "Home", href: "/" },
+        { label: "Services", href: "/services" },
+        { label: "Products", href: "/products" },
+        { label: "About", href: "/about" },
+        { label: "Contact", href: "/contact" },
+        { label: "Blog", href: "/blog" },
+        { label: "FAQ", href: "/faq" },
     ];
 
     useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -62,7 +63,7 @@ export default function Navbar() {
         <nav className="fixed top-0 left-0 right-0 z-[100] px-3 py-3 md:px-8 md:py-6 flex items-start justify-between pointer-events-none">
             {/* Left: Logo */}
             <div className="pointer-events-auto">
-                <Link href="/">
+                <Link href="/" aria-label="Bepel home">
                     <Image
                         src="/bepelLogo.svg"
                         alt="Bepel Logo"
@@ -82,7 +83,7 @@ export default function Navbar() {
                     className={`
                         relative transition-[width,height,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]
                         ${isOpen
-                            ? "w-[256px] h-[560px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto no-scrollbar overscroll-contain rounded-[32px] bg-surface-drawer shadow-2xl py-4 px-1 flex flex-col"
+                            ? "w-[256px] h-[584px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto no-scrollbar overscroll-contain rounded-[32px] bg-surface-drawer shadow-2xl py-4 px-1 flex flex-col"
                             : "w-[188px] md:w-[240px] h-[40px] md:h-[48px] overflow-hidden rounded-[20px] md:rounded-[24px] bg-black shadow-lg p-1"
                         }
                     `}

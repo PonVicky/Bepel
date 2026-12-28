@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/NavBar";
+import Breadcrumb from "@/components/Breadcrumb";
 import Footer from "@/components/landing/Footer";
 
 // ─── Animation constants ──────────────────────────────────────────────────────
@@ -81,12 +82,16 @@ export default function AboutPage() {
     <div className="min-h-screen bg-canvas-white text-deep-graphite flex flex-col selection:bg-deep-graphite selection:text-canvas-white">
       <Navbar />
 
-      <main id="main-content" className="flex-grow pt-24 md:pt-30">
+      <main id="main-content" className="flex-grow pt-16 md:pt-24">
 
         {/* ══════════════════════════════════════════════════════════════════
             1 — HERO
         ══════════════════════════════════════════════════════════════════ */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 pt-12 pb-20 md:pt-16 md:pb-28">
+        <section className="w-full max-w-[1440px] mx-auto px-6 pt-4 pb-20 md:pt-6 md:pb-28">
+          <Breadcrumb
+            items={[{ label: "Home", href: "/" }, { label: "About" }]}
+            className="mb-4 md:mb-5"
+          />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

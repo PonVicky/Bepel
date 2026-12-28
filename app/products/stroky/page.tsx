@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/NavBar";
+import Breadcrumb from "@/components/Breadcrumb";
 import Footer from "@/components/landing/Footer";
 
 const slideUpVariant = {
@@ -40,10 +41,18 @@ export default function StrokyProductPage() {
 
       <main
         id="main-content"
-        className="flex-grow pt-24 md:pt-30 flex flex-col overflow-hidden"
+        className="flex-grow pt-16 md:pt-24 flex flex-col overflow-hidden"
       >
         {/* 1. HERO SECTION */}
-        <section className="w-full max-w-[1440px] mx-auto px-6 py-12 md:py-16">
+        <section className="w-full max-w-[1440px] mx-auto px-6 pt-4 pb-12 md:pt-6 md:pb-16">
+          <Breadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Products", href: "/products" },
+              { label: "Stroky" },
+            ]}
+            className="mb-4 md:mb-5"
+          />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             {/* Left: Text Content */}
             <motion.div

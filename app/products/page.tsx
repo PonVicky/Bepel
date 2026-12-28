@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/NavBar";
+import Breadcrumb from "@/components/Breadcrumb";
 import Footer from "@/components/landing/Footer";
 import { PRODUCTS } from "@/lib/products-data";
 
@@ -25,7 +26,7 @@ export default function ProductsPage() {
 
       <main
         id="main-content"
-        className="flex-1 pt-28 md:pt-40 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto"
+        className="flex-1 pt-20 md:pt-28 pb-24 md:pb-32 px-6 w-full max-w-[1440px] mx-auto"
       >
         {/* Header */}
         <motion.div
@@ -34,6 +35,10 @@ export default function ProductsPage() {
           variants={slideUp}
           className="mb-14 md:mb-20 flex flex-col items-start"
         >
+          <Breadcrumb
+            items={[{ label: "Home", href: "/" }, { label: "Products" }]}
+            className="mb-4 md:mb-5"
+          />
           <div className="text-[12px] font-mono font-medium tracking-[0.25em] uppercase text-deep-graphite/60 mb-3">
             BUILT IN-HOUSE
           </div>
